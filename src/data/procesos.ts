@@ -48,8 +48,8 @@ const FILAS: Fila[] = [
   ['7.5', 'Implementar la Respuesta a los Riesgos', 'eje', 'rie', 'pen', 170, 280],
   ['5.4', 'Gestionar el Involucramiento de los/las Interesados/as', 'eje', 'int', 'pen', 50, 384],
   ['5.5', 'Gestionar las Comunicaciones', 'eje', 'int', 'pen', 50, 464],
-  ['6.3', 'Adquirir Recursos', 'eje', 'rec', 'pen', 290, 384],
-  ['6.4', 'Liderar al Equipo', 'eje', 'rec', 'pen', 290, 464],
+  ['6.3', 'Adquirir Recursos', 'eje', 'rec', 'cur', 290, 384],
+  ['6.4', 'Liderar al Equipo', 'eje', 'rec', 'cur', 290, 464],
 
   ['1.7', 'Monitorear y Controlar el Desempeño del Proyecto', 'mon', 'gob', 'pen', 730, 282],
   ['1.8', 'Evaluar e Implementar Cambios', 'mon', 'gob', 'pen', 730, 362],
@@ -59,7 +59,7 @@ const FILAS: Fila[] = [
   ['4.4', 'Monitorear y Controlar las Finanzas', 'mon', 'fin', 'pen', 860, 166],
   ['5.6', 'Monitorear el Involucramiento de los/las Interesados/as', 'mon', 'int', 'cur', 600, 494],
   ['5.7', 'Monitorear las Comunicaciones', 'mon', 'int', 'cur', 600, 574],
-  ['6.5', 'Monitorear y Controlar los Recursos', 'mon', 'rec', 'pen', 860, 494],
+  ['6.5', 'Monitorear y Controlar los Recursos', 'mon', 'rec', 'cur', 860, 494],
   ['7.6', 'Monitorear los Riesgos', 'mon', 'rie', 'pen', 860, 590],
 
   ['1.9', 'Cerrar el Proyecto o Fase', 'cie', 'gob', 'pen', 170, 626],

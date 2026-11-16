@@ -1,0 +1,147 @@
+---
+import Proceso from '../../layouts/Proceso.astro';
+import { formatearFecha } from '../../data/fechas';
+import { ROLES } from '../../data/rbs';
+import {
+  ACTUALIZACIONES_64, ASPECTOS, CAPACITACIONES, CONFLICTOS, EVALUACIONES, KPIS_EQUIPO, RECONOCIMIENTOS, RONDAS, promedio,
+} from '../../data/recursos';
+import '../../components/monitoreo/monitoreo.css';
+import '../../components/recursos/recursos.css';
+
+const decimal = (n: number) => n.toFixed(1).replace('.', ',');
+---
+
+<Proceso frontmatter={{ id: '6.4', editado: '2026-11-16' }}>
+  <p>
+    Salidas del proceso: evaluaciones de desempeño del equipo, solicitudes de cambio y actualizaciones de los
+    documentos. Se registran también las herramientas aplicadas para dirigir al equipo: capacitación, gestión de
+    conflictos y reconocimiento.
+  </p>
+
+  <h2>Evaluaciones de desempeño del equipo</h2>
+  <div class="monitoreo recursos">
+    <section class="panel">
+      <div class="panel-h">
+        <div>
+          <h2>Indicadores del equipo</h2>
+          <p>Indicadores de eficacia del equipo vistos en clase, al {formatearFecha(RONDAS.at(-1)!.fecha)}.</p>
+        </div>
+      </div>
+      <section class="kpis" aria-label="Indicadores de desempeño del equipo">
+        {
+          KPIS_EQUIPO.map((k) => (
+            <div class={`kpi ${k.cumple ? 'ok' : 'bad'}`}>
+              <div class="titulo">{k.nombre}</div>
+              <div class="valor num">{k.valor}</div>
+              <div class="nota">Meta {k.meta}</div>
+            </div>
+          ))
+        }
+      </section>
+    </section>
+
+    <section class="panel">
+      <div class="panel-h">
+        <div>
+          <h2>Evaluación por rol</h2>
+          <p>
+            Escala de 1 a 5. {RONDAS.map((r) => `${r.nombre}: ${formatearFecha(r.fecha)}`).join(' · ')}. La
+            puntualidad se contrasta con el seguimiento de entregables.
+          </p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rol</th>
+              {ASPECTOS.map((a) => <th class="num">{a}</th>)}
+              <th class="num">{RONDAS[0].nombre}</th>
+              <th class="num">{RONDAS[1].nombre}</th>
+              <th>Tendencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              ROLES.map((r, i) => {
+                const [antes, ahora] = EVALUACIONES[i].map(promedio);
+                const tono = ahora > antes ? 'ok' : ahora < antes ? 'bad' : '';
+                return (
+                  <tr>
+                    <td>{r.nombre}</td>
+                    {EVALUACIONES[i][1].map((n, k) => (
+                      <td class="num" title={`${RONDAS[0].nombre}: ${EVALUACIONES[i][0][k]}`}>{n}</td>
+                    ))}
+                    <td class="num">{decimal(antes)}</td>
+                    <td class="num"><strong>{decimal(ahora)}</strong></td>
+                    <td><span class={`pill ${tono}`}>{ahora > antes ? 'Mejora' : ahora < antes ? 'Baja' : 'Igual'}</span></td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin:8px 0 0">Las notas por aspecto son de la {RONDAS[1].nombre.toLowerCase()}; pasa el cursor sobre ellas para ver la anterior.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-h">
+        <div><h2>Cómo se calcula cada indicador</h2></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Indicador</th><th>Meta</th><th>Fórmula</th></tr></thead>
+          <tbody>
+            {KPIS_EQUIPO.map((k) => <tr><td><strong>{k.nombre}</strong></td><td>{k.meta}</td><td>{k.formula}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <h2>Herramientas aplicadas</h2>
+
+  <h3>Capacitación</h3>
+  <table>
+    <thead><tr><th>Fecha</th><th>Tema</th><th>Dirigida a</th><th>Estado</th></tr></thead>
+    <tbody>
+      {
+        CAPACITACIONES.map((c) => (
+          <tr><td>{formatearFecha(c.fecha)}</td><td>{c.tema}</td><td>{c.dirigida}</td><td>{c.estado}</td></tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h3>Gestión de conflictos</h3>
+  <table>
+    <thead><tr><th>Fecha</th><th>Conflicto</th><th>Técnica</th><th>Resolución</th></tr></thead>
+    <tbody>
+      {
+        CONFLICTOS.map((c) => (
+          <tr><td>{formatearFecha(c.fecha)}</td><td>{c.conflicto}</td><td>{c.tecnica}</td><td>{c.resolucion}</td></tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h3>Reconocimiento y recompensas</h3>
+  <ul>
+    {RECONOCIMIENTOS.map((r) => <li><strong>{formatearFecha(r.fecha)}:</strong> {r.motivo}</li>)}
+  </ul>
+
+  <h3>Retrospectivas</h3>
+  <p>
+    Cada dos semanas, al cierre del comité de los viernes, el equipo revisa qué funcionó, qué no y qué cambia. De ahí
+    salen la encuesta de cohesión y las lecciones aprendidas.
+  </p>
+
+  <h2>Solicitudes de cambio y actualizaciones</h2>
+  <table>
+    <thead><tr><th>Documento</th><th>Cambio</th></tr></thead>
+    <tbody>
+      {ACTUALIZACIONES_64.map((a) => <tr><td><strong>{a.documento}</strong></td><td>{a.cambio}</td></tr>)}
+    </tbody>
+  </table>
+</Proceso>

@@ -1,0 +1,232 @@
+---
+import { getCollection } from 'astro:content';
+import { formatearFecha } from '../../data/fechas';
+import {
+  KPIS, brechaPorRol, finSemana, formatoValor, incidentesHasta, serieHoras, ultimoSnapshot, valoresKpi,
+} from '../../data/monitoreo-recursos';
+import { SEMANAS } from '../../data/monitoreo-comunicaciones';
+import { numero } from '../../data/rbs';
+import '../monitoreo/monitoreo.css';
+import './recursos.css';
+
+const entradas = (await getCollection('recursos')).sort((a, b) => a.data.semana - b.data.semana);
+const ultimo = ultimoSnapshot(entradas)?.data;
+const snapshots = entradas.map((e) => e.data).filter((s) => !ultimo || s.semana <= ultimo.semana);
+const valores = ultimo ? valoresKpi(snapshots, ultimo) : null;
+const brecha = ultimo ? brechaPorRol(ultimo) : [];
+const incidentes = ultimo ? incidentesHasta(snapshots, ultimo) : [];
+
+const serie = serieHoras(snapshots);
+const TOTAL_SEMANAS = SEMANAS.length;
+const MAX = serie.at(-1)!.planificado;
+
+// Geometría del gráfico de horas acumuladas (SVG estático; los valores se calculan al compilar)
+const M = { izq: 44, der: 12, arriba: 16, abajo: 24 };
+const ANCHO = 680;
+const ALTO = 220;
+const anchoPlot = ANCHO - M.izq - M.der;
+const altoPlot = ALTO - M.arriba - M.abajo;
+const xDe = (semana: number) => M.izq + ((semana - 1) / (TOTAL_SEMANAS - 1)) * anchoPlot;
+const yDe = (valor: number) => M.arriba + altoPlot - (valor / MAX) * altoPlot;
+const trazo = (ps: { x: number; y: number }[]) => ps.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+const lineaPlan = trazo(serie.map((p) => ({ x: xDe(p.semana), y: yDe(p.planificado) })));
+const reales = serie.filter((p) => p.real !== null).map((p) => ({ ...p, x: xDe(p.semana), y: yDe(p.real!) }));
+const lineaReal = trazo(reales);
+const base = (M.arriba + altoPlot).toFixed(1);
+const areaReal = reales.length ? `${lineaReal} L${reales.at(-1)!.x.toFixed(1)},${base} L${reales[0].x.toFixed(1)},${base} Z` : '';
+const marcas = [0, 500, 1000, 1500].filter((v) => v <= MAX);
+const paso = anchoPlot / (TOTAL_SEMANAS - 1);
+
+const SEVERIDAD = { alta: 'bad', media: 'warn', baja: 'info' } as const;
+---
+
+<div class="monitoreo recursos">
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Indicadores de recursos · 6.5 Monitorear y Controlar los Recursos</h2>
+        <p>
+          {ultimo
+            ? `Semana ${ultimo.semana}, al ${formatearFecha(finSemana(ultimo.semana))}. Calculados a partir del snapshot semanal de src/content/recursos.`
+            : 'Sin snapshots publicados.'}
+        </p>
+      </div>
+    </div>
+
+    <section class="kpis" aria-label="Indicadores de monitoreo y control de los recursos">
+      {
+        KPIS.map((k) => {
+          const valor = valores ? valores[k.id] : null;
+          const tono = valor === null ? '' : k.cumple(valor) ? 'ok' : 'bad';
+          return (
+            <div class={`kpi ${tono}`}>
+              <div class="titulo">{k.nombre}</div>
+              <div class="valor num">{valor === null ? '—' : formatoValor(k, valor)}</div>
+              <div class="nota">Meta {k.metaTexto}{tono === 'ok' ? ' · cumple' : tono === 'bad' ? ' · no cumple' : ''}</div>
+            </div>
+          );
+        })
+      }
+    </section>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Horas del equipo: planificadas frente a reales</h2>
+        <p>Horas acumuladas del equipo consultor (R1.1). El plan reparte las horas de cada fase de la RBS en su ventana del cronograma.</p>
+      </div>
+    </div>
+
+    <div class="grafico-wrap">
+      <svg class="grafico" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label="Horas acumuladas del equipo: planificadas frente a reales por semana">
+        {
+          marcas.map((v) => (
+            <>
+              <line x1={M.izq} y1={yDe(v)} x2={ANCHO - M.der} y2={yDe(v)} class="grid" />
+              <text x={M.izq - 6} y={yDe(v) + 4} text-anchor="end" class="eje-texto">{numero(v)}</text>
+            </>
+          ))
+        }
+        <path d={lineaPlan} class="linea-planificado" />
+        {areaReal && <path d={areaReal} class="area-real" />}
+        {lineaReal && <path d={lineaReal} class="linea-real" />}
+        {reales.map((p) => <circle cx={p.x} cy={p.y} r={4} class="punto-real" />)}
+        {
+          reales.length > 0 && (
+            <text x={reales.at(-1)!.x + 8} y={reales.at(-1)!.y + 4} class="valor-texto">{numero(reales.at(-1)!.real!)} h</text>
+          )
+        }
+        <text x={ANCHO - M.der} y={yDe(MAX) - 6} text-anchor="end" class="eje-texto">Plan total: {numero(MAX)} h</text>
+        {
+          serie.map((p) => (
+            <g class="columna">
+              <rect class="hit" x={xDe(p.semana) - paso / 2} y={M.arriba} width={paso} height={altoPlot} />
+              <line class="guia" x1={xDe(p.semana)} y1={M.arriba} x2={xDe(p.semana)} y2={M.arriba + altoPlot} />
+              <title>{`Semana ${p.semana} (${formatearFecha(p.fecha)}) · plan ${numero(p.planificado)} h${p.real === null ? '' : ` · real ${numero(p.real)} h`}`}</title>
+            </g>
+          ))
+        }
+        <text x={M.izq} y={ALTO - 4} class="eje-texto">Semana 1</text>
+        <text x={ANCHO - M.der} y={ALTO - 4} text-anchor="end" class="eje-texto">Semana {TOTAL_SEMANAS}</text>
+      </svg>
+    </div>
+    <p class="leyenda-grafico">
+      <span><i class="planificado"></i>Planificado</span>
+      <span><i class="real"></i>Real acumulado</span>
+    </p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Información de desempeño del trabajo por rol</h2>
+        <p>Brecha entre las horas asignadas en 6.3 y las utilizadas a la fecha. La marca negra es el 100 % del plan.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rol</th><th class="num">Plan (h)</th><th class="num">Real (h)</th><th class="num">Brecha (h)</th><th class="num">Uso</th><th></th></tr></thead>
+        <tbody>
+          {
+            brecha.map((b) => (
+              <tr>
+                <td>{b.rol}</td>
+                <td class="num">{numero(b.plan)}</td>
+                <td class="num">{numero(b.real)}</td>
+                <td class="num">{b.real - b.plan > 0 ? '+' : ''}{numero(b.real - b.plan)}</td>
+                <td class="num">{Math.round(b.uso)} %</td>
+                <td><div class="barra-uso" title={`${Math.round(b.uso)} % del plan`}><span style={`width:${Math.min(b.uso, 120) / 1.2}%`}></span></div></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Incidentes de recursos y acciones correctivas</h2>
+        <p>Resolución de problemas: identificar y definir el problema, analizarlo, resolverlo y comprobar la solución.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Código</th><th>Recurso</th><th>Problema</th><th>Análisis</th><th>Acción</th><th>Estado</th></tr></thead>
+        <tbody>
+          {
+            incidentes.map((i) => (
+              <tr>
+                <td><strong>{i.codigo}</strong><br /><span class={`pill ${SEVERIDAD[i.severidad]}`}>Severidad {i.severidad}</span></td>
+                <td>{i.recurso}</td>
+                <td>{i.problema}<br /><span class="muted">Detectado el {formatearFecha(i.detectado)}</span></td>
+                <td>{i.analisis}</td>
+                <td>{i.accion}</td>
+                <td>
+                  {i.abierto
+                    ? <span class="pill bad">Abierto</span>
+                    : <span class="pill ok">Cerrado el {formatearFecha(i.cerrado!)}</span>}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div><h2>Registro semanal</h2></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Semana</th><th>Fecha</th><th class="num">Plan (h)</th><th class="num">Real (h)</th><th class="num">Gasto real</th><th>Retrasados</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          {
+            snapshots.map((s) => {
+              const p = serie[s.semana - 1];
+              return (
+                <tr>
+                  <td class="num">{s.semana}</td>
+                  <td class="num">{formatearFecha(p.fecha)}</td>
+                  <td class="num">{numero(p.planificado)}</td>
+                  <td class="num">{numero(p.real!)}</td>
+                  <td class="num">S/ {numero(s.gastoReal)}</td>
+                  <td>{s.recursosRetrasados.join(', ') || '—'}</td>
+                  <td>{s.evidencia ?? '—'}</td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div><h2>Cómo se calcula cada indicador</h2></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicador</th><th>Meta</th><th>Fórmula</th><th>Fuente</th></tr></thead>
+        <tbody>
+          {
+            KPIS.map((k) => (
+              <tr>
+                <td><strong>{k.nombre}</strong></td>
+                <td>{k.metaTexto}</td>
+                <td>{k.formula}</td>
+                <td>{k.fuente}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

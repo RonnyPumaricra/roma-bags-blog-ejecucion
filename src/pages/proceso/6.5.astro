@@ -1,0 +1,14 @@
+---
+import Proceso from '../../layouts/Proceso.astro';
+import DashboardRecursos from '../../components/recursos/dashboard-recursos.astro';
+---
+
+<Proceso frontmatter={{ id: '6.5', editado: '2026-11-16' }}>
+  <p>
+    Dashboard de monitoreo y control de los recursos. Compara las horas y los recursos físicos asignados en
+    <a href="/proceso/6.3">6.3 Adquirir Recursos</a> con lo que realmente se usó a la fecha. Incluye la utilización
+    del equipo, la disponibilidad de los recursos físicos, la variación de costo frente a la
+    <a href="/lineas-base/recursos">línea base de recursos</a>, los incidentes y las solicitudes de cambio.
+  </p>
+  <DashboardRecursos />
+</Proceso>

@@ -86,4 +86,38 @@ const alcance = defineCollection({
   }),
 });
 
-export const collections = { informes, gates, alcance };
+// Recursos (proceso 6.5). Las horas y el gasto son acumulados a esa fecha; los incidentes son los detectados
+// en la semana (al cerrarlos se agrega `cerrado` en el archivo de la semana en que se detectaron).
+const horas = z.number().min(0);
+
+const recursos = defineCollection({
+  loader: glob({ pattern: '[^_]*.md', base: './src/content/recursos' }),
+  schema: z.object({
+    semana: z.number().int().min(1).max(30),
+    // Horas reales acumuladas del equipo consultor (R1.1)
+    horasReales: z.object({ lider: horas, sistemas: horas, infraestructura: horas, calidad: horas }),
+    // Gasto real acumulado en recursos adquiridos con cargo al BAC (R2 a R5)
+    gastoReal: z.number().min(0),
+    // Códigos RBS requeridos a la fecha que no estaban disponibles a tiempo
+    recursosRetrasados: z.array(z.string().regex(/^R\d(\.\d+)+$/, 'Usa un código de la RBS, p. ej. R3.2.1')).default([]),
+    cambiosSolicitados: z.number().int().min(0),
+    cambiosResueltos: z.number().int().min(0),
+    incidentes: z
+      .array(
+        z.object({
+          codigo: z.string(),
+          recurso: z.string(),
+          severidad: z.enum(['baja', 'media', 'alta']),
+          problema: z.string(),
+          analisis: z.string(),
+          accion: z.string(),
+          detectado: fecha,
+          cerrado: fecha.optional(),
+        }),
+      )
+      .default([]),
+    evidencia,
+  }),
+});
+
+export const collections = { informes, gates, alcance, recursos };
