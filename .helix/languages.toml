@@ -1,0 +1,49 @@
+[language-server.astro-ls]
+command = "pnpm"
+args = ["exec",  "astro-ls", "--stdio"]
+config = { typescript = { tsdk = "node_modules/typescript-6/lib" }, environment = "node" }
+
+[[language]]
+name = "astro"
+file-types = ["astro"]
+roots = ["package.json", "astro.config.mjs"]
+language-servers = ["astro-ls"]
+
+# https://github.com/helix-editor/helix/discussions/10691#discussioncomment-9397294
+[language-server.typescript-language-server]
+command = "pnpm"
+args = ["exec", "typescript-language-server", "--stdio"]
+file-types=["javascript", "typescript", "vue"]
+roots = ["package.json", "tsconfig.json", "jsconfig.json", ".git", ".hg"]
+
+[language-server.typescript-language-server.config]
+plugins = [{name = "@vue/typescript-plugin", location = "node_modules/@vue/language-server", languages=["vue"] }]
+# plugins = [{name = "/mnt/storage/academic/untels/09/proyectos-ti/blog-roma-bags/node_modules/.pnpm/@vue+typescript-plugin@3.3.11_typescript@7.0.2/node_modules/@vue/typescript-plugin", location = "node_modules/@vue/language-server",configNamespace="typescript", languages=["vue"] }]
+
+
+[language-server.vue-ls]
+command = "pnpm"
+args = ["exec", "vue-language-server","--stdio"]
+
+[language-server.volar]
+command = "pnpm"
+args = ["exec", "vue-language-server","--stdio"]
+
+[language-server.volar.config]
+vue = { hybridMode = false }
+typescript = { tsdk = "node_modules/typescript-6/lib" }
+
+
+[language-server.vue-ls.config]
+typescript = { tsdk = "node_modules/typescript-6/lib" }
+environment = "node"
+vue = { hybridMode = false }
+
+[[language]]
+name = "vue"
+scope = "scope.vue"
+injection-regex = "vue"
+file-types = ["vue"]
+roots = ["package.json", ".git"]
+auto-format= true
+language-servers = ["volar", "vue-ls"]
