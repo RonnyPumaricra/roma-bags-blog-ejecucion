@@ -17,3 +17,7 @@
 | 1.3.21 | Piloto de captura real limitada en base central | 0 días | mié 11/11/26 | **mié 11/11/26** | 35;33 | Sí |
 | 1.3.19 | Prueba cronometrada de consulta de stock | 0 días | jue 12/11/26 | **jue 12/11/26** | 36 | Sí |
 | 1.3.22 | Verificar consistencia de registros del piloto | 0 días | jue 12/11/26 | **jue 12/11/26** | 35;33 | Pendiente |
+| 1.3.23 | Evaluar adopción y documentar incidencias del piloto | 0 días | lun 16/11/26 | **lun 16/11/26** | — | Sí |
+| 1.3.24 | GATE 1 · Aprobación Cimentar | 0 días | mar 17/11/26 | **mar 17/11/26** | — | Sí |
+| 1.4.1 | Seleccionar y contratar servidor de despliegue | 0 días | mié 18/11/26 | **mié 18/11/26** | — | Sí |
+| 1.4.7 | Solicitar y recibir catálogo completo de productos | 0 días | mié 18/11/26 | **mié 18/11/26** | — | Sí |
