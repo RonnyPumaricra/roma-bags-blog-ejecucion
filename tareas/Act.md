@@ -9,7 +9,11 @@
 | 1.3.11 | Revisar y aprobar SOP con Gerencia y Producción | 0 días | vie 23/10/26 | **vie 23/10/26** | 29 | Sí |
 | 1.3.13 | Aprobar política de respaldo y seguridad | 0 días | vie 23/10/26 | **vie 23/10/26** | 31 | Sí |
 | 1.3.9 | Validar compatibilidad del modelo con Odoo | 0 días | mar 27/10/26 | **mar 27/10/26** | 27 | Si |
-| 1.3.16 | Desplegar base central del piloto con respaldo | 0 días | vie 30/10/26 | **vie 30/10/26** | 28;32 | No |
-| 1.3.17 | Configurar reglas de validación de captura del piloto | 0 días | jue 5/11/26 | **jue 5/11/26** | 35;26 | No |
+| 1.3.16 | Desplegar base central del piloto con respaldo | 0 días | vie 30/10/26 | **vie 30/10/26** | 28;32 | Sí |
+| 1.3.17 | Configurar reglas de validación de captura del piloto | 0 días | jue 5/11/26 | **jue 5/11/26** | 35;26 | Sí |
 | 1.3.15 | Validar catálogo depurado con Data Owners | 0 días | vie 6/11/26 | **vie 6/11/26** | 33 | No |
 | 1.3.20 | Protocolo de coexistencia con Excel y corte a Odoo | 0 días | vie 6/11/26 | **vie 6/11/26** | 30;32 | Sí |
+| 1.3.18 | Configurar consulta de stock desde celular | 0 días | mar 10/11/26 | **mar 10/11/26** | 35;23 | Sí |
+| 1.3.21 | Piloto de captura real limitada en base central | 0 días | mié 11/11/26 | **mié 11/11/26** | 35;33 | Sí |
+| 1.3.19 | Prueba cronometrada de consulta de stock | 0 días | jue 12/11/26 | **jue 12/11/26** | 36 | Sí |
+| 1.3.22 | Verificar consistencia de registros del piloto | 0 días | jue 12/11/26 | **jue 12/11/26** | 35;33 | Pendiente |
