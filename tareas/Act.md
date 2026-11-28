@@ -20,4 +20,6 @@
 | 1.3.23 | Evaluar adopción y documentar incidencias del piloto | 0 días | lun 16/11/26 | **lun 16/11/26** | — | Sí |
 | 1.3.24 | GATE 1 · Aprobación Cimentar | 0 días | mar 17/11/26 | **mar 17/11/26** | — | Sí |
 | 1.4.1 | Seleccionar y contratar servidor de despliegue | 0 días | mié 18/11/26 | **mié 18/11/26** | — | Sí |
+| 1.4.2 | Instalar SO y dependencias en servidor | 0 días | sáb 28/11/26 | **sáb 28/11/26** | — | Sí |
 | 1.4.7 | Solicitar y recibir catálogo completo de productos | 0 días | mié 18/11/26 | **mié 18/11/26** | — | Sí |
+| 1.4.8 | Conciliar catálogo nuevo con los datos limpios | 0 días | jue 26/11/26 | **jue 26/11/26** | — | Sí |
