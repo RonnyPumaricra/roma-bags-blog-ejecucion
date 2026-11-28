@@ -3,7 +3,7 @@
 // Datos de ejemplo coherentes con el Plan de involucramiento de los interesados.
 
 /** Fecha contra la que se calculan vencimientos y antigüedad de las evaluaciones */
-export const FECHA_CORTE = '2026-10-10';
+export const FECHA_CORTE = '2026-11-28';
 
 export const NIVELES = ['Desconocedor', 'Reacio', 'Neutral', 'Partidario', 'Líder'] as const;
 export type Nivel = (typeof NIVELES)[number];
@@ -135,22 +135,22 @@ export const ESTADO_INICIAL: EstadoMonitoreo = {
     {
       id: 'SH-01', nombre: 'Gerencia General', detalle: 'Natalie · patrocinadora', prioridad: 1,
       estrategia: 'Gestionar de cerca', nivelActual: 'Partidario', nivelAnterior: 'Partidario', nivelDeseado: 'Líder',
-      ultimaEvaluacion: '2026-10-06',
+      ultimaEvaluacion: '2026-11-17',
     },
     {
       id: 'SH-02', nombre: 'Socio de Producción', detalle: 'Jefe de Producción', prioridad: 1,
-      estrategia: 'Gestionar de cerca', nivelActual: 'Reacio', nivelAnterior: 'Reacio', nivelDeseado: 'Partidario',
-      ultimaEvaluacion: '2026-09-25',
+      estrategia: 'Gestionar de cerca', nivelActual: 'Neutral', nivelAnterior: 'Reacio', nivelDeseado: 'Partidario',
+      ultimaEvaluacion: '2026-11-17',
     },
     {
       id: 'SH-03', nombre: 'Personal de Ventas', detalle: 'Promotor digital', prioridad: 2,
       estrategia: 'Mantener y consolidar', nivelActual: 'Partidario', nivelAnterior: 'Partidario', nivelDeseado: 'Partidario',
-      ultimaEvaluacion: '2026-09-30',
+      ultimaEvaluacion: '2026-11-16',
     },
     {
       id: 'SH-04', nombre: 'Personal de Empaque', detalle: 'Empaque / Habilitado', prioridad: 2,
-      estrategia: 'Mantener informado', nivelActual: 'Desconocedor', nivelAnterior: 'Desconocedor', nivelDeseado: 'Partidario',
-      ultimaEvaluacion: '2026-05-04',
+      estrategia: 'Mantener informado', nivelActual: 'Neutral', nivelAnterior: 'Desconocedor', nivelDeseado: 'Partidario',
+      ultimaEvaluacion: '2026-11-16',
     },
     {
       id: 'SH-05', nombre: 'Clientes Mayoristas', detalle: 'Externo', prioridad: 2,
@@ -215,23 +215,29 @@ export const ESTADO_INICIAL: EstadoMonitoreo = {
     { id: 'H-05', fecha: '2026-09-30', interesado: 'SH-03', tipo: 'Demostración', canal: 'Demostración móvil', asistio: true, nivelObservado: 'Partidario', acuerdos: 'Consulta de stock en celular; pidieron ver metas por equipo.' },
     { id: 'H-06', fecha: '2026-10-06', interesado: 'SH-01', tipo: 'Validación', canal: 'Presencial', asistio: true, nivelObservado: 'Partidario', acuerdos: 'Verificó el respaldo diario y la coexistencia con Excel.' },
     { id: 'H-07', fecha: '2026-10-07', interesado: 'SH-02', tipo: 'Demostración', canal: 'Presencial', asistio: false, nivelObservado: null, acuerdos: 'No asistió a la demo del piloto por carga de temporada alta.' },
+    { id: 'H-08', fecha: '2026-11-11', interesado: 'SH-03', tipo: 'Demostración', canal: 'Demostración móvil', asistio: true, nivelObservado: 'Partidario', acuerdos: 'Arranque del piloto con dos vendedoras: 14 registros el primer día, 0 con campos vacíos.' },
+    { id: 'H-09', fecha: '2026-11-12', interesado: 'SH-01', tipo: 'Validación', canal: 'Demostración móvil', asistio: true, nivelObservado: 'Partidario', acuerdos: 'Prueba cronometrada: 6 consultas de stock en menos de 2 minutos (REQ-02).' },
+    { id: 'H-10', fecha: '2026-11-16', interesado: 'SH-04', tipo: 'Validación', canal: 'Presencial', asistio: true, nivelObservado: 'Neutral', acuerdos: 'Evaluación de adopción del piloto: participó en el despacho; INC-05 por señal débil en empaque.' },
+    { id: 'H-11', fecha: '2026-11-16', interesado: 'SH-02', tipo: 'Validación', canal: 'Presencial', asistio: true, nivelObservado: 'Neutral', acuerdos: 'Evaluación de adopción: 6 consultas de stock desde el celular durante el piloto.' },
+    { id: 'H-12', fecha: '2026-11-17', interesado: 'SH-01', tipo: 'Validación', canal: 'Presencial', asistio: true, nivelObservado: 'Partidario', acuerdos: 'Gate 1: aprueba el cierre de Cimentar sin condiciones e inicia Integrar.' },
+    { id: 'H-13', fecha: '2026-11-17', interesado: 'SH-02', tipo: 'Validación', canal: 'Presencial', asistio: true, nivelObservado: 'Neutral', acuerdos: 'Gate 1: aprueba con acompañamiento de la adopción de Ventas y Empaque durante Integrar.' },
   ],
 
   objeciones: [
     { id: 'O-01', fecha: '2026-09-22', demostracion: 'Conversación inicial', descripcion: 'Registrar en el celular retrasará la producción.', respuesta: 'El registro se hace solo al cierre del turno.', resuelta: true },
-    { id: 'O-02', fecha: '2026-09-22', demostracion: 'Conversación inicial', descripcion: 'El sistema puede perder datos como en 2024.', respuesta: 'Respaldo diario visible y coexistencia con Excel.', resuelta: false },
+    { id: 'O-02', fecha: '2026-09-22', demostracion: 'Conversación inicial', descripcion: 'El sistema puede perder datos como en 2024.', respuesta: 'Respaldo diario visible y coexistencia con Excel.', resuelta: true },
     { id: 'O-03', fecha: '2026-09-22', demostracion: 'Conversación inicial', descripcion: 'El Wi-Fi del taller no alcanza todas las zonas.', respuesta: 'Registro sin conexión con sincronización posterior.', resuelta: true },
     { id: 'O-04', fecha: '2026-09-25', demostracion: 'Prueba de registro de producción', descripcion: 'Demasiados campos por orden.', respuesta: 'Se redujeron los campos obligatorios a cuatro.', resuelta: true },
-    { id: 'O-05', fecha: '2026-09-25', demostracion: 'Prueba de registro de producción', descripcion: 'No queda claro quién corrige un error de registro.', respuesta: '', resuelta: false },
+    { id: 'O-05', fecha: '2026-09-25', demostracion: 'Prueba de registro de producción', descripcion: 'No queda claro quién corrige un error de registro.', respuesta: 'El SOP aprobado (1.3.11) asigna la corrección de registros mal capturados.', resuelta: true },
   ],
 
   gates: [
     {
       id: 'Gate 1', fecha: '2026-11-17', fase: 'Cimentar', criterio: 'Piloto estable en celular y respaldos verificados',
       validaciones: [
-        { interesado: 'SH-01', estado: 'pendiente' },
-        { interesado: 'SH-02', estado: 'pendiente' },
-        { interesado: 'SH-03', estado: 'pendiente' },
+        { interesado: 'SH-01', estado: 'aprobada' },
+        { interesado: 'SH-02', estado: 'aprobada' },
+        { interesado: 'SH-03', estado: 'aprobada' },
       ],
     },
     {
@@ -248,8 +254,8 @@ export const ESTADO_INICIAL: EstadoMonitoreo = {
   ],
 
   riesgos: [
-    { id: 'R-01', nombre: 'Resistencia del Socio de Producción', estado: 'activo', ultimoEvento: '07/10: no asistió a la demo del piloto.', respuesta: 'Reprogramar la prueba en el taller con versión estable.' },
-    { id: 'R-02', nombre: 'Pérdida de confianza de la Gerencia', estado: 'vigilancia', ultimoEvento: '06/10: verificó el respaldo diario.', respuesta: 'Mantener respaldos visibles y coexistencia con Excel.' },
+    { id: 'R-01', nombre: 'Resistencia del Socio de Producción', estado: 'vigilancia', ultimoEvento: '17/11: aprobó el Gate 1 con acompañamiento de la adopción.', respuesta: 'Acompañar la adopción en Integrar y reportarla en el informe semanal.' },
+    { id: 'R-02', nombre: 'Pérdida de confianza de la Gerencia', estado: 'vigilancia', ultimoEvento: '17/11: aprobó el Gate 1 sin condiciones.', respuesta: 'Mantener respaldos visibles y coexistencia con Excel.' },
     { id: 'R-03', nombre: 'Percepción de vigilancia', estado: 'controlado', ultimoEvento: 'Sin señales; las metas se muestran por equipo.', respuesta: 'Comunicar las metas como apoyo al trabajo colectivo.' },
   ],
 
@@ -257,7 +263,7 @@ export const ESTADO_INICIAL: EstadoMonitoreo = {
     { texto: 'La Gerencia mantiene disponibilidad semanal para validaciones.', cumple: true },
     { texto: 'El Socio no veta la solución si las pruebas demuestran estabilidad.', cumple: true },
     { texto: 'Ventas conserva su predisposición hacia las herramientas móviles.', cumple: true },
-    { texto: 'Los interesados clave participan en las validaciones de los gates.', cumple: false },
+    { texto: 'Los interesados clave participan en las validaciones de los gates.', cumple: true },
   ],
 
   disparadores: [
@@ -265,28 +271,28 @@ export const ESTADO_INICIAL: EstadoMonitoreo = {
     { texto: 'Cambio en el poder, interés o actitud de un interesado', activo: false },
     { texto: 'Incidente relevante', activo: false },
     { texto: 'Cambio aprobado que afecta la operación', activo: false },
-    { texto: 'Llegada a un gate del proyecto', activo: false },
+    { texto: 'Llegada a un gate del proyecto', activo: true },
   ],
 
   resultados: [
     {
       nombre: 'Pedidos incompletos', unidad: 'por mes', lineaBase: 9,
-      valores: [{ mes: 'Sep', valor: 8 }, { mes: 'Oct', valor: 2, parcial: true }],
+      valores: [{ mes: 'Sep', valor: 8 }, { mes: 'Oct', valor: 5 }, { mes: 'Nov', valor: 2, parcial: true }],
     },
     {
       nombre: 'Dobles envíos', unidad: '% de pedidos', lineaBase: 20,
-      valores: [{ mes: 'Sep', valor: 18 }, { mes: 'Oct', valor: 15, parcial: true }],
+      valores: [{ mes: 'Sep', valor: 18 }, { mes: 'Oct', valor: 15 }, { mes: 'Nov', valor: 12, parcial: true }],
     },
     {
       nombre: 'Conciliación', unidad: 'horas por semana', lineaBase: 8,
-      valores: [{ mes: 'Sep', valor: 8 }, { mes: 'Oct', valor: 6, parcial: true }],
+      valores: [{ mes: 'Sep', valor: 8 }, { mes: 'Oct', valor: 6 }, { mes: 'Nov', valor: 6, parcial: true }],
     },
   ],
 
   adopcion: {
-    ventasMovil: { registrados: 31, total: 54 },
+    ventasMovil: { registrados: 67, total: 67 },
     empaqueInduccion: { asistentes: 0, total: 4, programada: null },
-    ultimoRespaldo: '2026-10-06',
-    conciliacionExcel: { conciliados: 412, total: 430 },
+    ultimoRespaldo: '2026-11-17',
+    conciliacionExcel: { conciliados: 65, total: 67 },
   },
 };
