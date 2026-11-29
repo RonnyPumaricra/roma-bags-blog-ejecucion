@@ -1,0 +1,230 @@
+---
+import { getCollection } from 'astro:content';
+import { formatearFecha } from '../../data/fechas';
+import { COSTO_DIRECTO, evDe, finSemana, indice, porcentaje, pvHasta, serieEvm, soles0, ultimaSemana } from '../../data/monitoreo-evm';
+import { KPIS, avancePorFase, cumple, estadoHitos, habilesEntre, valoresKpi, type KpiId, type Valores } from '../../data/monitoreo-cronograma';
+import { FIN_PROYECTO } from '../../data/recursos';
+import CurvaS from '../monitoreo/curva-s.astro';
+import '../monitoreo/monitoreo.css';
+
+const entradas = await getCollection('cronograma');
+const alcance = new Map((await getCollection('alcance')).map((e) => [e.data.semana, e.data.edtCompletadas]));
+const semana = ultimaSemana(entradas) ?? 0;
+const snapshots = entradas.map((e) => e.data).filter((s) => s.semana <= semana).sort((a, b) => a.semana - b.semana);
+const ultimo = snapshots.at(-1);
+const valores = ultimo ? valoresKpi(ultimo, alcance.get(ultimo.semana) ?? 0) : null;
+const hitos = ultimo ? estadoHitos(ultimo) : [];
+const fases = ultimo ? avancePorFase(ultimo) : [];
+
+const serie = serieEvm(snapshots, [], semana);
+/** Desvío con signo; ±0,0 se muestra como 0 % */
+const desvio = (v: number) => {
+  const r = Math.round(v * 10) / 10;
+  return r === 0 ? '0 %' : `${r > 0 ? '+' : ''}${porcentaje(r)}`;
+};
+const pct = (v: number) => (v / COSTO_DIRECTO) * 100;
+
+const mostrar = (id: KpiId, v: Valores) =>
+  ({
+    spi: indice(v.spi),
+    sv: soles0(v.sv),
+    hitosATiempo: porcentaje(v.hitosATiempo),
+    actividadesATiempo: porcentaje(v.actividadesATiempo),
+    finPronosticado: formatearFecha(v.finPronosticado),
+    cambiosResueltos: porcentaje(v.cambiosResueltos),
+  })[id];
+
+const detalle = (id: KpiId, v: Valores) =>
+  ({
+    spi: `EV ${soles0(v.ev)} · PV ${soles0(v.pv)}`,
+    sv: `${porcentaje((v.sv / v.pv) * 100)} del PV`,
+    hitosATiempo: `${v.hitosVencidos} de 7 hitos con fecha vencida`,
+    actividadesATiempo: `${ultimo!.terminadasATiempo} de ${alcance.get(ultimo!.semana)} terminadas`,
+    finPronosticado: `${habilesEntre(FIN_PROYECTO, v.finPronosticado)} días hábiles de retraso`,
+    cambiosResueltos: `${ultimo!.cambiosResueltos} de ${ultimo!.cambiosSolicitados} solicitudes`,
+  })[id];
+
+const ESTADO_HITO = {
+  'a-tiempo': { texto: 'A tiempo', tono: 'ok' },
+  'con-retraso': { texto: 'Con retraso', tono: 'warn' },
+  vencido: { texto: 'Vencido', tono: 'bad' },
+  pendiente: { texto: 'Pendiente', tono: 'info' },
+} as const;
+---
+
+<div class="monitoreo evm">
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Indicadores del cronograma · 3.3 Monitorear y Controlar el Cronograma</h2>
+        <p>
+          {ultimo
+            ? `Semana ${ultimo.semana}, al ${formatearFecha(finSemana(ultimo.semana))}. Calculados a partir del snapshot semanal de src/content/cronograma.`
+            : 'Sin snapshots publicados.'}
+        </p>
+      </div>
+    </div>
+
+    <section class="kpis" aria-label="Indicadores de monitoreo y control del cronograma">
+      {
+        KPIS.map((k) => {
+          const tono = valores ? (cumple(k.id, valores) ? 'ok' : 'bad') : '';
+          return (
+            <div class={`kpi ${tono}`}>
+              <div class="titulo">{k.nombre}</div>
+              <div class="valor num">{valores ? mostrar(k.id, valores) : '—'}</div>
+              <div class="nota">
+                Meta {k.metaTexto}{tono === 'ok' ? ' · cumple' : tono === 'bad' ? ' · no cumple' : ''}
+                {valores && <><br />{detalle(k.id, valores)}</>}
+              </div>
+            </div>
+          );
+        })
+      }
+    </section>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Curva S: avance planificado frente a valor ganado</h2>
+        <p>
+          Porcentaje acumulado de los costos directos (S/ 40.365). El plan reparte el costo de cada fase en su ventana
+          del cronograma; el valor ganado aplica el avance físico registrado cada semana.
+        </p>
+      </div>
+    </div>
+    <CurvaS
+      etiqueta="Avance acumulado planificado frente a valor ganado, por semana"
+      fechas={serie.map((p) => p.fecha)}
+      series={[
+        { clase: 'pv', nombre: 'Planificado (PV)', valores: serie.map((p) => pct(p.pv)) },
+        { clase: 'ev', nombre: 'Ganado (EV)', valores: serie.map((p) => (p.ev === null ? null : pct(p.ev))) },
+      ]}
+      max={100}
+      marcas={[0, 25, 50, 75, 100]}
+      formato={(v) => `${Math.round(v)} %`}
+    />
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Avance por fase</h2>
+        <p>El relleno es el avance físico real; la marca negra, lo que debía llevar la fase al cierre de la semana.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fase</th><th>Ventana</th><th class="num">Plan</th><th class="num">Real</th><th class="num">Desvío</th><th></th></tr></thead>
+        <tbody>
+          {
+            fases.map((f) => (
+              <tr>
+                <td>{f.id} {f.nombre}</td>
+                <td class="muted">{formatearFecha(f.ventana.inicio)} – {formatearFecha(f.ventana.fin)}</td>
+                <td class="num">{porcentaje(f.plan)}</td>
+                <td class="num">{porcentaje(f.real)}</td>
+                <td class="num">{desvio(f.real - f.plan)}</td>
+                <td>
+                  <div class="barra-avance" title={`Real ${porcentaje(f.real)} · plan ${porcentaje(f.plan)}`}>
+                    <span style={`width:${f.real}%`}></span>
+                    <i style={`left:${f.plan}%`}></i>
+                  </div>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Hitos de la línea base</h2>
+        <p>Los hitos pendientes se pronostican desplazando su fecha por el retraso acumulado en la ruta crítica.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Hito</th><th class="num">Línea base</th><th class="num">Real o pronóstico</th><th class="num">Desvío</th><th>Estado</th></tr></thead>
+        <tbody>
+          {
+            hitos.map((h) => (
+              <tr>
+                <td><strong>{h.id}</strong></td>
+                <td>{h.nombre}</td>
+                <td class="num">{formatearFecha(h.plan)}</td>
+                <td class="num">{formatearFecha(h.fecha)}{!h.real && <span class="muted"> (pronóstico)</span>}</td>
+                <td class="num">{h.desvio === 0 ? '0 d' : `${h.desvio > 0 ? '+' : ''}${h.desvio} d háb.`}</td>
+                <td><span class={`pill ${ESTADO_HITO[h.estado].tono}`}>{ESTADO_HITO[h.estado].texto}</span></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div><h2>Registro semanal</h2></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Semana</th><th>Fecha</th><th class="num">PV</th><th class="num">EV</th><th class="num">SPI</th>
+            <th class="num">Actividades</th><th class="num">Retraso ruta crítica</th><th>Evidencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            snapshots.map((s) => {
+              const hasta = finSemana(s.semana);
+              const pv = pvHasta(hasta);
+              const ev = evDe(s);
+              return (
+                <tr>
+                  <td class="num">{s.semana}</td>
+                  <td class="num">{formatearFecha(hasta)}</td>
+                  <td class="num">{soles0(pv)}</td>
+                  <td class="num">{soles0(ev)}</td>
+                  <td class="num">{indice(ev / pv)}</td>
+                  <td class="num" title="Terminadas de las que debían terminar a la fecha">{alcance.get(s.semana) ?? '—'} / {s.actividadesPlanificadas}</td>
+                  <td class="num">{s.retrasoRutaCritica} d háb.</td>
+                  <td>{s.evidencia ?? '—'}</td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div><h2>Cómo se calcula cada indicador</h2></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicador</th><th>Meta</th><th>Fórmula</th><th>Fuente</th></tr></thead>
+        <tbody>
+          {
+            KPIS.map((k) => (
+              <tr>
+                <td><strong>{k.nombre}</strong></td>
+                <td>{k.metaTexto}</td>
+                <td>{k.formula}</td>
+                <td>{k.fuente}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

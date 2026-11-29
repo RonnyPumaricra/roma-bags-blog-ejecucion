@@ -1,0 +1,14 @@
+---
+import Proceso from '../../layouts/Proceso.astro';
+import DashboardCronograma from '../../components/cronograma/dashboard-cronograma.astro';
+---
+
+<Proceso frontmatter={{ id: '3.3', editado: '2026-11-29' }}>
+  <p>
+    Dashboard de monitoreo y control del cronograma. Compara el avance físico registrado cada semana con la <a href="/lineas-base/cronograma">línea base del cronograma</a> mediante el valor ganado: índice de desempeño
+    (SPI), variación del cronograma, avance por fase, hitos alcanzados o pronosticados y fin estimado del proyecto.
+    El valor ganado es el mismo que usa <a href="/proceso/4.4">4.4 Monitorear y Controlar las Finanzas</a>, y las
+    actividades terminadas salen del registro de <a href="/proceso/2.5">2.5 Monitorear y Controlar el Alcance</a>.
+  </p>
+  <DashboardCronograma />
+</Proceso>

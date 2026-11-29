@@ -120,4 +120,41 @@ const recursos = defineCollection({
   }),
 });
 
-export const collections = { informes, gates, alcance, recursos };
+// Cronograma (proceso 3.3). Snapshot acumulado por semana: el avance físico de cada fase alimenta el valor
+// ganado (EV) que usan 3.3 y 4.4; los hitos llevan la fecha real en que se alcanzaron.
+const pct = z.number().min(0).max(100);
+
+const cronograma = defineCollection({
+  loader: glob({ pattern: '[^_]*.md', base: './src/content/cronograma' }),
+  schema: z.object({
+    semana: z.number().int().min(1).max(30),
+    // Avance físico acumulado por fase de la EDT, en %
+    avance: z.object({ f11: pct, f12: pct, f13: pct, f14: pct, f15: pct }),
+    // Actividades que según la línea base debían terminar a la fecha, y de las terminadas, cuántas a tiempo
+    actividadesPlanificadas: z.number().int().min(0),
+    terminadasATiempo: z.number().int().min(0),
+    // Hitos de la línea base alcanzados, con su fecha real
+    hitos: z.array(z.object({ id: z.string(), real: fecha })).default([]),
+    // Días hábiles de retraso acumulado en la ruta crítica
+    retrasoRutaCritica: z.number().int().min(0),
+    cambiosSolicitados: z.number().int().min(0),
+    cambiosResueltos: z.number().int().min(0),
+    evidencia,
+  }),
+});
+
+// Finanzas (proceso 4.4). El costo real (AC) no se registra aquí: sale de las horas y el gasto de
+// src/content/recursos, para que 4.4 y 6.5 usen la misma cifra. Montos acumulados a la fecha.
+const costos = defineCollection({
+  loader: glob({ pattern: '[^_]*.md', base: './src/content/costos' }),
+  schema: z.object({
+    semana: z.number().int().min(1).max(30),
+    contingenciaUsada: z.number().min(0),
+    reservaGestionUsada: z.number().min(0),
+    // Pagos del cliente por gate recibidos a la fecha (1, 2 o 3)
+    pagosRecibidos: z.array(z.object({ pago: z.number().int().min(1).max(3), fecha })).default([]),
+    evidencia,
+  }),
+});
+
+export const collections = { informes, gates, alcance, recursos, cronograma, costos };

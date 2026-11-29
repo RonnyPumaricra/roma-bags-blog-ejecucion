@@ -1,0 +1,82 @@
+---
+// Curva S del valor ganado (3.3 y 4.4): una línea por serie sobre las 30 semanas, SVG estático con la geometría de
+// dashboard-recursos.astro. La primera serie es el plan (punteada, completa); las demás llegan hasta la última
+// semana registrada.
+import { formatearFecha } from '../../data/fechas';
+import './evm.css';
+
+interface Serie {
+  clase: string;
+  nombre: string;
+  valores: (number | null)[];
+}
+
+interface Props {
+  etiqueta: string;
+  fechas: string[];
+  series: Serie[];
+  max: number;
+  marcas: number[];
+  /** `abajo`: la etiqueta va bajo la línea, para no chocar con otra referencia cercana */
+  referencias?: { valor: number; texto: string; abajo?: boolean }[];
+  formato: (v: number) => string;
+}
+
+const { etiqueta, fechas, series, max, marcas, referencias = [], formato } = Astro.props;
+
+const M = { izq: 56, der: 12, arriba: 16, abajo: 24 };
+const ANCHO = 680;
+const ALTO = 240;
+const anchoPlot = ANCHO - M.izq - M.der;
+const altoPlot = ALTO - M.arriba - M.abajo;
+const n = fechas.length;
+const xDe = (i: number) => M.izq + (i / (n - 1)) * anchoPlot;
+const yDe = (v: number) => M.arriba + altoPlot - (v / max) * altoPlot;
+const paso = anchoPlot / (n - 1);
+
+const trazos = series.map((s) => {
+  const ps = s.valores.flatMap((v, i) => (v === null ? [] : [{ x: xDe(i), y: yDe(v), v }]));
+  return { ...s, ps, d: ps.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ') };
+});
+const [plan, ...reales] = trazos;
+---
+
+<div class="grafico-wrap">
+  <svg class="grafico evm-grafico" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={etiqueta}>
+    {
+      marcas.map((v) => (
+        <>
+          <line x1={M.izq} y1={yDe(v)} x2={ANCHO - M.der} y2={yDe(v)} class="grid" />
+          <text x={M.izq - 6} y={yDe(v) + 4} text-anchor="end" class="eje-texto">{formato(v)}</text>
+        </>
+      ))
+    }
+    {
+      referencias.map((r) => (
+        <>
+          <line x1={M.izq} y1={yDe(r.valor)} x2={ANCHO - M.der} y2={yDe(r.valor)} class="referencia" />
+          <text x={M.izq + 4} y={yDe(r.valor) + (r.abajo ? 13 : -5)} class="eje-texto">{r.texto}</text>
+        </>
+      ))
+    }
+    <path d={plan.d} class={`linea ${plan.clase}`} />
+    {reales.map((s) => <path d={s.d} class={`linea ${s.clase}`} />)}
+    {reales.map((s) => s.ps.map((p) => <circle cx={p.x} cy={p.y} r={4} class={`punto ${s.clase}`} />))}
+    {
+      fechas.map((f, i) => (
+        <g class="columna">
+          <rect class="hit" x={xDe(i) - paso / 2} y={M.arriba} width={paso} height={altoPlot} />
+          <line class="guia" x1={xDe(i)} y1={M.arriba} x2={xDe(i)} y2={M.arriba + altoPlot} />
+          <title>
+            {[`Semana ${i + 1} (al ${formatearFecha(f)})`, ...series.filter((s) => s.valores[i] !== null).map((s) => `${s.nombre}: ${formato(s.valores[i]!)}`)].join(' · ')}
+          </title>
+        </g>
+      ))
+    }
+    <text x={M.izq} y={ALTO - 4} class="eje-texto">Semana 1</text>
+    <text x={ANCHO - M.der} y={ALTO - 4} text-anchor="end" class="eje-texto">Semana {n}</text>
+  </svg>
+</div>
+<p class="leyenda-grafico">
+  {series.map((s) => <span><i class={s.clase}></i>{s.nombre}</span>)}
+</p>

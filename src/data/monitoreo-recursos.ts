@@ -57,6 +57,9 @@ const suma = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 export const horasReales = (s: Snapshot) => CLAVES_ROL.map((c) => s.horasReales[c]);
 const costoHoras = (horas: number[]) => suma(horas.map((h, i) => h * ROLES[i].tarifa));
 
+/** Costo real acumulado: horas × tarifa + gasto en recursos adquiridos. Es el AC del valor ganado (4.4) */
+export const costoReal = (s: Snapshot) => costoHoras(horasReales(s)) + s.gastoReal;
+
 /** Recursos físicos requeridos al cierre de la semana */
 export const requeridosHasta = (hasta: string) => ASIGNACIONES_FISICAS.filter((a) => a.disponibleDesde <= hasta);
 
@@ -74,12 +77,11 @@ export function valoresKpi(snapshots: Snapshot[], s: Snapshot): Record<KpiId, nu
   const plan = horasPlanHasta(hasta);
   const real = horasReales(s);
   const costoPlan = costoHoras(plan) + gastoPlanHasta(hasta);
-  const costoReal = costoHoras(real) + s.gastoReal;
   const requeridos = requeridosHasta(hasta).length;
   return {
     utilizacion: (suma(real) / suma(plan)) * 100,
     disponibilidad: ((requeridos - s.recursosRetrasados.length) / requeridos) * 100,
-    variacionCosto: ((costoReal - costoPlan) / costoPlan) * 100,
+    variacionCosto: ((costoReal(s) - costoPlan) / costoPlan) * 100,
     incidentesCriticos: incidentesHasta(snapshots, s).filter((i) => i.abierto && i.severidad === 'alta').length,
     cambiosResueltos: s.cambiosSolicitados ? (s.cambiosResueltos / s.cambiosSolicitados) * 100 : 100,
   };

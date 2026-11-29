@@ -1,0 +1,277 @@
+---
+import { getCollection } from 'astro:content';
+import { formatearFecha } from '../../data/fechas';
+import {
+  BAC, CONTINGENCIA, COSTO_DIRECTO, RESERVA_GESTION, acDe, evDe, finSemana, indice, porcentaje, pvHasta, serieEvm,
+  soles0, ultimaSemana,
+} from '../../data/monitoreo-evm';
+import { KPIS, costosPorFase, cumple, estadoPagos, valoresKpi, type KpiId, type Valores } from '../../data/monitoreo-costos';
+import { soles } from '../../data/rbs';
+import CurvaS from '../monitoreo/curva-s.astro';
+import '../monitoreo/monitoreo.css';
+
+const [cro, rec, cos] = await Promise.all([getCollection('cronograma'), getCollection('recursos'), getCollection('costos')]);
+// Solo cuentan las semanas registradas en las tres fuentes
+const semana = Math.min(ultimaSemana(cro) ?? 0, ultimaSemana(rec) ?? 0, ultimaSemana(cos) ?? 0);
+const porSemana = <T extends { semana: number }>(xs: { data: T }[]) =>
+  new Map(xs.filter((x) => x.data.semana <= semana).map((x) => [x.data.semana, x.data]));
+const cronograma = porSemana(cro);
+const recursos = porSemana(rec);
+const costos = porSemana(cos);
+const semanas = [...costos.keys()].filter((s) => cronograma.has(s) && recursos.has(s)).sort((a, b) => a - b);
+
+const ultimo = semana ? { cro: cronograma.get(semana)!, rec: recursos.get(semana)!, cos: costos.get(semana)! } : null;
+const valores = ultimo ? valoresKpi(ultimo.cro, ultimo.rec, ultimo.cos) : null;
+const fases = ultimo ? costosPorFase(ultimo.cro) : [];
+const pagos = ultimo ? estadoPagos(ultimo.cos) : [];
+
+const serie = serieEvm([...cronograma.values()], [...recursos.values()], semana);
+
+const mostrar = (id: KpiId, v: Valores) =>
+  ({
+    cpi: indice(v.cpi),
+    cv: soles0(v.cv),
+    eac: soles0(v.eac),
+    tcpi: indice(v.tcpi),
+    contingencia: porcentaje(v.contingencia),
+    reservaGestion: soles0(v.reservaGestion),
+  })[id];
+
+const detalle = (id: KpiId, v: Valores) =>
+  ({
+    cpi: `EV ${soles0(v.ev)} · AC ${soles0(v.ac)}`,
+    cv: `${porcentaje((v.cv / v.ev) * 100)} del EV`,
+    eac: `VAC ${soles0(v.vac)} frente al BAC`,
+    tcpi: `Faltan ${soles0(COSTO_DIRECTO - v.ev)} de trabajo`,
+    contingencia: `${soles0(ultimo!.cos.contingenciaUsada)} de ${soles0(CONTINGENCIA)}`,
+    reservaGestion: `Disponible ${soles(RESERVA_GESTION)}`,
+  })[id];
+
+const ESTADO_PAGO = {
+  recibido: { texto: 'Recibido', tono: 'ok' },
+  'por-cobrar': { texto: 'Por cobrar', tono: 'bad' },
+  pendiente: { texto: 'Pendiente', tono: 'info' },
+} as const;
+
+const total = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+const miles = (v: number) => (v ? `${Math.round(v / 1000)} mil` : '0');
+---
+
+<div class="monitoreo evm">
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Indicadores de costos · 4.4 Monitorear y Controlar las Finanzas</h2>
+        <p>
+          {ultimo
+            ? `Semana ${semana}, al ${formatearFecha(finSemana(semana))}. EV sale de src/content/cronograma; AC, de las horas y el gasto de src/content/recursos (el mismo costo real de 6.5).`
+            : 'Sin snapshots publicados.'}
+        </p>
+      </div>
+    </div>
+
+    <section class="kpis" aria-label="Indicadores de monitoreo y control de las finanzas">
+      {
+        KPIS.map((k) => {
+          const tono = valores ? (cumple(k.id, valores) ? 'ok' : 'bad') : '';
+          return (
+            <div class={`kpi ${tono}`}>
+              <div class="titulo">{k.nombre}</div>
+              <div class="valor num">{valores ? mostrar(k.id, valores) : '—'}</div>
+              <div class="nota">
+                Meta {k.metaTexto}{tono === 'ok' ? ' · cumple' : tono === 'bad' ? ' · no cumple' : ''}
+                {valores && <><br />{detalle(k.id, valores)}</>}
+              </div>
+            </div>
+          );
+        })
+      }
+    </section>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Curva S: valor planificado, valor ganado y costo real</h2>
+        <p>
+          Montos acumulados en soles. Las líneas de referencia son los costos directos y la línea base de costos (BAC),
+          que suma la reserva de contingencia.
+        </p>
+      </div>
+    </div>
+    <CurvaS
+      etiqueta="Valor planificado, valor ganado y costo real acumulados por semana, en soles"
+      fechas={serie.map((p) => p.fecha)}
+      series={[
+        { clase: 'pv', nombre: 'Planificado (PV)', valores: serie.map((p) => p.pv) },
+        { clase: 'ev', nombre: 'Ganado (EV)', valores: serie.map((p) => p.ev) },
+        { clase: 'ac', nombre: 'Costo real (AC)', valores: serie.map((p) => p.ac) },
+      ]}
+      max={46000}
+      marcas={[0, 10000, 20000, 30000]}
+      referencias={[
+        { valor: COSTO_DIRECTO, texto: `Costos directos: ${soles0(COSTO_DIRECTO)}`, abajo: true },
+        { valor: BAC, texto: `BAC: ${soles0(BAC)}` },
+      ]}
+      formato={(v) => (v >= 1000 && v % 1000 === 0 ? `S/ ${miles(v)}` : soles0(v))}
+    />
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Valor ganado por fase</h2>
+        <p>Costo directo de cada fase en la línea base, lo que debía estar ejecutado a la fecha (PV) y lo ganado (EV).</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fase</th><th class="num">Costo directo</th><th class="num">PV</th><th class="num">EV</th><th class="num">EV − PV</th><th class="num">Avance</th></tr></thead>
+        <tbody>
+          {
+            fases.map((f) => (
+              <tr>
+                <td>{f.id} {f.nombre}</td>
+                <td class="num">{soles(f.costo)}</td>
+                <td class="num">{soles0(f.pv)}</td>
+                <td class="num">{soles0(f.ev)}</td>
+                <td class="num">{soles0(f.ev - f.pv)}</td>
+                <td class="num">{porcentaje(f.avance)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+        {
+          valores && (
+            <tfoot>
+              <tr>
+                <td>Total</td>
+                <td class="num">{soles(COSTO_DIRECTO)}</td>
+                <td class="num">{soles0(total(fases.map((f) => f.pv)))}</td>
+                <td class="num">{soles0(total(fases.map((f) => f.ev)))}</td>
+                <td class="num">{soles0(valores.ev - valores.pv)}</td>
+                <td class="num">{porcentaje((valores.ev / COSTO_DIRECTO) * 100)}</td>
+              </tr>
+            </tfoot>
+          )
+        }
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Reservas y pagos por gate</h2>
+        <p>
+          La contingencia forma parte del BAC; la reserva de gestión no, y solo se libera con
+          <a href="/proceso/1.8">1.8 Evaluar e Implementar Cambios</a>. Los pagos del cliente siguen la línea base de costos.
+        </p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Reserva</th><th class="num">Monto</th><th class="num">Usado</th><th class="num">Disponible</th></tr></thead>
+        <tbody>
+          {
+            ultimo && [
+              { nombre: 'Reserva de contingencia (8 %)', monto: CONTINGENCIA, usado: ultimo.cos.contingenciaUsada },
+              { nombre: 'Reserva de gestión (5 % del BAC)', monto: RESERVA_GESTION, usado: ultimo.cos.reservaGestionUsada },
+            ].map((r) => (
+              <tr>
+                <td>{r.nombre}</td>
+                <td class="num">{soles(r.monto)}</td>
+                <td class="num">{soles(r.usado)}</td>
+                <td class="num">{soles(r.monto - r.usado)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pago</th><th>Vinculado a</th><th class="num">Fecha del gate</th><th class="num">Porcentaje</th><th class="num">Monto</th><th>Estado</th></tr></thead>
+        <tbody>
+          {
+            pagos.map((p) => (
+              <tr>
+                <td>Pago {p.pago}</td>
+                <td>{p.vinculo}</td>
+                <td class="num">{formatearFecha(p.fecha)}</td>
+                <td class="num">{p.porcentaje} %</td>
+                <td class="num">{soles(p.monto)}</td>
+                <td>
+                  <span class={`pill ${ESTADO_PAGO[p.estado].tono}`}>
+                    {ESTADO_PAGO[p.estado].texto}{p.recibido && ` el ${formatearFecha(p.recibido)}`}
+                  </span>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div><h2>Registro semanal</h2></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Semana</th><th>Fecha</th><th class="num">PV</th><th class="num">EV</th><th class="num">AC</th>
+            <th class="num">CPI</th><th class="num">Contingencia usada</th><th>Evidencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            semanas.map((s) => {
+              const pv = pvHasta(finSemana(s));
+              const ev = evDe(cronograma.get(s)!);
+              const ac = acDe(recursos.get(s)!);
+              const c = costos.get(s)!;
+              return (
+                <tr>
+                  <td class="num">{s}</td>
+                  <td class="num">{formatearFecha(finSemana(s))}</td>
+                  <td class="num">{soles0(pv)}</td>
+                  <td class="num">{soles0(ev)}</td>
+                  <td class="num">{soles0(ac)}</td>
+                  <td class="num">{indice(ev / ac)}</td>
+                  <td class="num">{soles0(c.contingenciaUsada)}</td>
+                  <td>{c.evidencia ?? '—'}</td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div><h2>Cómo se calcula cada indicador</h2></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicador</th><th>Meta</th><th>Fórmula</th><th>Fuente</th></tr></thead>
+        <tbody>
+          {
+            KPIS.map((k) => (
+              <tr>
+                <td><strong>{k.nombre}</strong></td>
+                <td>{k.metaTexto}</td>
+                <td>{k.formula}</td>
+                <td>{k.fuente}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,13 @@
+---
+import Proceso from '../../layouts/Proceso.astro';
+import DashboardCostos from '../../components/costos/dashboard-costos.astro';
+---
+
+<Proceso frontmatter={{ id: '4.4', editado: '2026-11-29' }}>
+  <p>
+    Dashboard de monitoreo y control de las finanzas. Mide el valor ganado frente a la <a href="/lineas-base/costos">línea base de costos</a>: índice de desempeño del costo (CPI), variación del costo,
+    estimación a la conclusión (EAC), eficiencia requerida para terminar (TCPI), uso de las reservas y pagos por gate.
+    El costo real es el de <a href="/proceso/6.5">6.5 Monitorear y Controlar los Recursos</a> y el avance físico, el de <a href="/proceso/3.3">3.3 Monitorear y Controlar el Cronograma</a>.
+  </p>
+  <DashboardCostos />
+</Proceso>

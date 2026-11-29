@@ -23,7 +23,7 @@ const ms = (f: string) => Date.parse(`${f}T00:00:00Z`);
 export const sumarDias = (f: string, n: number) => new Date(ms(f) + n * DIA).toISOString().slice(0, 10);
 
 /** Fracción de la ventana de una fase transcurrida al cierre del día `hasta` (reparto uniforme por días calendario) */
-const avanceFase = (v: (typeof VENTANAS_FASE)[number], hasta: string) => {
+export const avanceFase = (v: (typeof VENTANAS_FASE)[number], hasta: string) => {
   const total = (ms(v.fin) - ms(v.inicio)) / DIA + 1;
   const transcurrido = (ms(hasta) - ms(v.inicio)) / DIA + 1;
   return Math.min(1, Math.max(0, transcurrido / total));
