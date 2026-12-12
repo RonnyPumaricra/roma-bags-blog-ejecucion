@@ -18,9 +18,9 @@ Estimación académica aproximada por analogía, en soles.
 | Reserva de gestión (5 % del BAC) | S/ 2.179,71 |
 | **Presupuesto total** | **S/ 46.223,91** |
 
-**V1.1 (SC-03):** el presupuesto no cambia. El proyecto usa Odoo Online en su plan gratuito, así que no se paga
-servidor, dominio ni licencia. Los S/ 200 del VPS y los S/ 60 del dominio quedan presupuestados y sin gastar, como
-ahorro. No se usa la reserva de contingencia.
+**V1.1 (CC-001):** el BAC no cambia. El proyecto usa Odoo web, así que no se paga servidor. Los S/ 200 del VPS y los
+S/ 60 del dominio se reservan para la suscripción. El plan Standard todavía no se contrata: para 19 usuarios con pago
+anual (≈ USD 2 040) ese monto y la contingencia no alcanzan, por lo que se decidirá por 1.8 antes de contratar.
 
 La reserva de gestión no forma parte del BAC: usarla requiere aprobación de la Gerencia mediante
 [1.8 Evaluar e Implementar Cambios](/proceso/1.8).

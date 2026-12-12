@@ -36,9 +36,9 @@ Relacionar cada requisito (REQ-01 a REQ-10) con las actividades de la EDT que lo
 3. Flujo de venta y despacho (REQ-04).
 4. Reportes, conciliación y adopción (REQ-03, REQ-05, REQ-10).
 
-## 4. Actualización por SC-03
+## 4. Actualización por CC-001
 
-La matriz se actualizó con la solicitud de cambio SC-03 (30/11/2026). Los requisitos que dependen de la app Inventario quedan pendientes, porque no está en el plan gratuito de Odoo Online.
+La matriz se actualizó con la solicitud de cambio CC-001 (30/11/2026): los requisitos se cumplen en Odoo web (Odoo Online). Los que dependen de la app Inventario requieren contratar el plan Standard, pendiente de decisión de la Gerencia.
 
 ## Fuentes
 

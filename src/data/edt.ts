@@ -68,12 +68,12 @@ const ACTIVIDADES: [string, string, boolean?][] = [
   ['1.3.22', 'Verificar consistencia de registros del piloto'],
   ['1.3.23', 'Evaluar adopción y documentar incidencias del piloto'],
   ['1.3.24', 'GATE 1 · Aprobación Cimentar', true],
-  // 1.4.1 y 1.4.2 se ejecutaron sobre la VM de Azure antes de SC-03; se conservan como trabajo realizado
+  // 1.4.1 y 1.4.2 se ejecutaron sobre la VM de Azure antes de CC-001; se conservan como trabajo realizado
   ['1.4.1', 'Seleccionar y contratar servidor de despliegue'],
   ['1.4.2', 'Instalar SO y dependencias en servidor'],
-  // Desde aquí, EDT V1.1 (SC-03): Odoo Online en lugar de Odoo Community en servidor propio
-  ['1.4.3', 'Activar y verificar Odoo Online (plan Una aplicación gratis: Ventas)'],
-  ['1.4.4', 'Configuración inicial de Odoo Online, compañía y equipo de ventas'],
+  // Desde aquí, EDT V1.1 (CC-001): Odoo Online en lugar de Odoo Community en servidor propio
+  ['1.4.3', 'Aprovisionar y verificar la instancia Odoo web'],
+  ['1.4.4', 'Configuración inicial de Odoo, compañía y almacenes'],
   ['1.4.5', 'Crear usuarios y perfiles de acceso por rol'],
   ['1.4.6', 'Verificar restricciones y acceso cruzado'],
   ['1.4.7', 'Solicitar y recibir catálogo completo de productos'],

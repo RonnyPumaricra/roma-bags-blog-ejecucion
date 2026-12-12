@@ -93,7 +93,7 @@ El desglose completo del trabajo está en la [línea base del alcance](/lineas-b
 ## Cambios aprobados
 
 El acta firmada no se modifica. Los cambios que aprobó la Gerencia después de la firma están en
-[1.8 Evaluar e Implementar Cambios](/proceso/1.8). Entre ellos está SC-03 (30/11/2026): Odoo Online reemplaza a
+[1.8 Evaluar e Implementar Cambios](/proceso/1.8). Entre ellos está CC-001 (30/11/2026): Odoo web (Odoo Online) reemplaza a
 Odoo Community en servidor propio.
 
 ## Documentos

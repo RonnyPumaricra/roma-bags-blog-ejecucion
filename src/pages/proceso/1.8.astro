@@ -4,10 +4,10 @@ import { formatearFecha } from '../../data/fechas';
 import { SOLICITUDES_CAMBIO, cambioPorCodigo } from '../../data/cambios';
 import { soles } from '../../data/rbs';
 
-const sc03 = cambioPorCodigo('SC-03')!;
+const cc = cambioPorCodigo('CC-001')!;
 ---
 
-<Proceso frontmatter={{ id: '1.8', editado: '2026-12-10' }}>
+<Proceso frontmatter={{ id: '1.8', editado: '2026-12-11' }}>
   <h2>Desarrollo en el proyecto</h2>
   <p>
     La Gerencia General aprueba los cambios de alcance, cronograma o presupuesto, como establece el Acta de
@@ -38,68 +38,53 @@ const sc03 = cambioPorCodigo('SC-03')!;
     </tbody>
   </table>
 
-  <h2>SC-03 · De Odoo Community en servidor propio a Odoo Online</h2>
+  <h2>CC-001 · De Odoo Community en servidor propio a Odoo web</h2>
   <p>
-    Alquilar una máquina virtual es caro, el crédito de evaluación de Azure (1.4.1 y 1.4.2) vencía el 01/12/2026 y
-    queda poco tiempo para la revisión final. El desarrollo se hace sin ningún pago. La Gerencia aprobó el cambio el
-    {formatearFecha(sc03.decidida!)} en el comité semanal. Se aplicó del {formatearFecha(sc03.implementada!.desde)} al
-    {formatearFecha(sc03.implementada!.hasta)}, cuando se publicaron las líneas base v1.1.
+    El servidor de 1.4.1 y 1.4.2 dependía de un crédito de evaluación de Azure que vencía el 01/12/2026, y Roma Bag's no
+    tiene personal de TI que administre un servidor tras el cierre. La Gerencia aprobó el cambio el
+    {formatearFecha(cc.decidida!)}. Se aplicó del {formatearFecha(cc.implementada!.desde)} al
+    {formatearFecha(cc.implementada!.hasta)}.
   </p>
 
+  <h3>Impacto evaluado</h3>
   <table>
-    <thead>
-      <tr><th>N.º</th><th>Entregable</th><th>Fecha</th><th>Resultado</th></tr>
-    </thead>
+    <thead><tr><th>Dimensión</th><th>Efecto</th></tr></thead>
     <tbody>
-      <tr><td>C-1</td><td>Solicitud de cambio</td><td>30/11/2026</td><td>Cambiar a Odoo Online. Primero el plan «Una aplicación gratis» con la app Ventas y usuarios ilimitados. No se contrata ningún plan de pago.</td></tr>
-      <tr><td>C-2</td><td>Análisis de impacto</td><td>30/11/2026</td><td>Siguen siendo 92 actividades, sin cambios de fechas ni del BAC. La edición pasa de Community a la que aloja Odoo Online. Sin costo; las actividades que requieren Inventario quedan pendientes.</td></tr>
-      <tr><td>C-3</td><td>Decisión de la Gerencia General</td><td>30/11/2026</td><td>Aprobada con la condición de no pagar nada: solo plan gratuito, sin usar las reservas.</td></tr>
-      <tr><td>C-4</td><td>Registro de control de cambios</td><td>01/12/2026</td><td>SC-03 queda registrada junto con SC-R01 y SC-R02 (tabla anterior).</td></tr>
-      <tr><td>C-5</td><td>Líneas base v1.1</td><td>10/12/2026</td><td>Se actualizan las líneas base de alcance (EDT desde 1.4), cronograma (solo nombres), costos (mismos montos; S/ 260 sin gastar) y recursos (R4.2.1, R5.1.1, R5.1.2 y R5.1.3).</td></tr>
+      <tr><td>Alcance</td><td>Sale la contratación, instalación y administración del servidor. Funciones, exclusiones y criterios de los gates no cambian.</td></tr>
+      <tr><td>Cronograma</td><td>1.4.4 pasa al 16/12 y 1.4.5 al 18/12. El Gate 2 (08/03/2027) y el cierre no se mueven.</td></tr>
+      <tr><td>Costos</td><td>BAC sin cambio. La suscripción del plan Standard todavía no se contrata; con 19 usuarios excede la contingencia y se decide por 1.8.</td></tr>
+      <tr><td>Recursos</td><td>R5.1.1 pasa a Odoo web; los S/ 260 de R4.2.1 y R5.1.2 se reservan para la suscripción; R5.1.3 se asigna al proyecto.</td></tr>
+      <tr><td>Calidad y riesgos</td><td>Se verifican respaldo y base de pruebas; se registran el riesgo de la suscripción (R-04) y el de privacidad (R-11).</td></tr>
     </tbody>
   </table>
 
   <h3>Cambios en la EDT (desde la fase 1.4 Integrar)</h3>
   <table>
-    <thead>
-      <tr><th>EDT</th><th>v1.0</th><th>v1.1</th></tr>
-    </thead>
+    <thead><tr><th>EDT</th><th>v1.0</th><th>v1.1</th></tr></thead>
     <tbody>
-      <tr><td>1.4.1–1.4.2</td><td>Servidor y sistema operativo</td><td>Sin cambio: quedan como trabajo realizado sobre Azure</td></tr>
-      <tr><td>1.4.3</td><td>Instalar y verificar Odoo Community</td><td>Activar y verificar Odoo Online (plan Una aplicación gratis: Ventas)</td></tr>
-      <tr><td>1.4.4</td><td>Configuración inicial de Odoo, compañía y almacenes</td><td>Configuración inicial de Odoo Online, compañía y equipo de ventas</td></tr>
-      <tr><td>1.4.9</td><td>Cargar catálogo y variantes en entorno de pruebas</td><td>… en la base de pruebas de Odoo Online</td></tr>
-      <tr><td>1.4.10</td><td>Migrar registros del piloto a Odoo de pruebas</td><td>… a la base de pruebas de Odoo Online</td></tr>
-      <tr><td>1.5.10</td><td>Ensayo de corte y respaldo de producción</td><td>Ensayo de corte y descarga de respaldo de Odoo Online</td></tr>
-      <tr><td>1.5.12</td><td>Despliegue final y salida en vivo Odoo</td><td>Salida en vivo en Odoo Online</td></tr>
+      <tr><td>1.4.1–1.4.2</td><td>Servidor y sistema operativo</td><td>Sustituidas: quedan como trabajo realizado sobre Azure</td></tr>
+      <tr><td>1.4.3</td><td>Instalar y verificar Odoo Community</td><td>Aprovisionar y verificar la instancia Odoo web</td></tr>
+      <tr><td>1.4.4</td><td>07/12/2026</td><td>16/12/2026</td></tr>
+      <tr><td>1.4.5</td><td>15/12/2026</td><td>18/12/2026</td></tr>
+      <tr><td>1.4.9 / 1.4.10</td><td>Entorno de pruebas en servidor</td><td>Base de pruebas de Odoo Online</td></tr>
+      <tr><td>1.5.10 / 1.5.12</td><td>Ensayo de corte y salida en vivo en servidor</td><td>En Odoo Online</td></tr>
     </tbody>
   </table>
-
-  <h3>Pendiente por el plan gratuito</h3>
-  <p>
-    Inventario no viene con la app Ventas. Las actividades de stock, talleres y despacho (1.4.12 a 1.4.15, 1.4.18 y
-    1.4.19) siguen en la EDT, pero no se pueden ejecutar en Odoo Online sin un plan de pago. Mientras tanto, el stock
-    se sigue en la base del piloto y en Excel. Habilitarlo requiere una nueva solicitud de cambio.
-  </p>
 
   <h3>Documentos aprobados con adenda</h3>
   <table>
-    <thead>
-      <tr><th>EDT</th><th>Documento</th><th>Adenda</th></tr>
-    </thead>
+    <thead><tr><th>EDT</th><th>Documento</th><th>Adenda</th></tr></thead>
     <tbody>
-      <tr><td>1.3.9</td><td>Compatibilidad del modelo con Odoo Community</td><td>La compatibilidad se ratifica en Odoo Online, sin desarrollo a medida. Producto, Cliente y Pedido van en Ventas; Stock, Despacho y Taller necesitan Inventario y quedan pendientes.</td></tr>
-      <tr><td>1.3.12 / 1.3.13</td><td>Política de respaldo, retención y seguridad</td><td>Odoo hace los respaldos diarios automáticos y el equipo descarga un respaldo completo cada semana a Drive. La Gerencia lo verifica por sí misma.</td></tr>
-      <tr><td>1.3.20</td><td>Protocolo de coexistencia y corte</td><td>«Odoo de pruebas» es la base de Odoo Online antes de la salida en vivo. Se descarga un respaldo antes del corte y, después, las pruebas se hacen en bases duplicadas.</td></tr>
-      <tr><td>Acta</td><td>Restricción «entorno de pruebas separado del productivo»</td><td>Se cumple: hasta la salida en vivo el productivo es el piloto con el Excel; después, las pruebas se hacen en bases duplicadas en modo de prueba.</td></tr>
+      <tr><td>1.3.9</td><td>Compatibilidad del modelo con Odoo Community</td><td>Las seis entidades siguen siendo compatibles en Odoo web, sin desarrollo a medida.</td></tr>
+      <tr><td>1.3.12 / 1.3.13</td><td>Política de respaldo, retención y seguridad</td><td>El proveedor hace los respaldos y el equipo descarga una copia semanal, sujeta a confirmar el plan.</td></tr>
+      <tr><td>1.3.20</td><td>Protocolo de coexistencia y corte</td><td>El corte se hace hacia la base de producción de Odoo web, con respaldo descargado antes.</td></tr>
     </tbody>
   </table>
+
   <h2>Documentos</h2>
   <ul>
-    <li><a href="/documentos/1.8/sc-03-solicitud-cambio.pdf">C-1 · Solicitud de cambio SC-03.pdf</a></li>
-    <li><a href="/documentos/1.8/sc-03-analisis-impacto.pdf">C-2 · Análisis de impacto.pdf</a></li>
-    <li><a href="/documentos/1.8/sc-03-acta-decision.pdf">C-3 · Acta de decisión de la Gerencia.pdf</a></li>
-    <li><a href="/documentos/1.8/sc-03-lineas-base-v1-1.pdf">C-5 · Actualización de líneas base V1.1.pdf</a></li>
+    <li><a href="/documentos/1.8/cc-001-solicitud-cambio-odoo-web.pdf">Solicitud de cambio CC-001 y evaluación de impacto.pdf</a></li>
+    <li><a href="/documentos/1.8/cc-001-lineas-base-v1-1.pdf">Actualización de líneas base V1.1.pdf</a></li>
     <li><a href="/documentos/1.8/adenda-1-3-9-compatibilidad.pdf">Adenda a 1.3.9 · Compatibilidad del modelo.pdf</a></li>
     <li><a href="/documentos/1.8/adenda-1-3-12-respaldo.pdf">Adenda a 1.3.12 y 1.3.13 · Política de respaldo.pdf</a></li>
     <li><a href="/documentos/1.8/adenda-1-3-20-corte.pdf">Adenda a 1.3.20 · Coexistencia y corte.pdf</a></li>

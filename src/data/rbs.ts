@@ -321,7 +321,7 @@ export const CATEGORIAS: Categoria[] = [
             codigo: 'R4.2.1',
             nombre: 'VPS / hosting de Odoo (no se contrata)',
             descripcion:
-              'Presupuestado en v1.0. Por SC-03 no se alquila ningún servidor: 1.4.1 y 1.4.2 se hicieron en una VM de Azure con crédito de evaluación y desde el 01/12/2026 se usa Odoo Online. Los S/ 200 quedan como ahorro, sin gastar.',
+              'Presupuestado en v1.0. Por CC-001 no se alquila ningún servidor: 1.4.1 y 1.4.2 se hicieron en una VM de Azure con crédito de evaluación y desde el 01/12/2026 se usa Odoo web. Los S/ 200 se reservan para la suscripción, sin gastar todavía.',
             cantidad: '—',
             costo: 200,
             origen: 'Adquirido',
@@ -349,23 +349,23 @@ export const CATEGORIAS: Categoria[] = [
         codigo: 'R5.1',
         nombre: 'Sistema de gestión',
         recursos: [
-          // RBS V1.1 (SC-03): Odoo Online en plan gratuito reemplaza a Odoo Community en servidor propio. Los montos
-          // presupuestados de R4.2.1 y R5.1.2 se conservan en la línea base, pero no se gastan.
+          // RBS V1.1 (CC-001): Odoo web reemplaza a Odoo Community en servidor propio. Los montos presupuestados de
+          // R4.2.1 y R5.1.2 se reservan para la suscripción, que todavía no se contrata.
           {
             codigo: 'R5.1.1',
-            nombre: 'Odoo Online · plan Una aplicación gratis',
+            nombre: 'Odoo web (Odoo Online)',
             descripcion:
-              'ERP en la web de Odoo S.A. App Ventas con sus dependencias y usuarios ilimitados, sin costo. Reemplaza a Odoo Community (SC-03).',
-            cantidad: 'Usuarios ilimitados',
+              'ERP en la web de Odoo S.A. Reemplaza a Odoo Community (CC-001). Instancia creada el 01/12/2026.',
+            cantidad: '1 instancia',
             costo: 0,
             origen: 'Gratuito',
             uso: '1.4.3–1.4.11, 1.4.16',
           },
           {
             codigo: 'R5.1.2',
-            nombre: 'Dominio y certificado SSL (no se contrata)',
+            nombre: 'Dominio y certificado SSL (por confirmar)',
             descripcion:
-              'Presupuestado en v1.0. Odoo Online ya incluye subdominio y conexión cifrada; los S/ 60 quedan como ahorro, sin gastar.',
+              'Presupuestado en v1.0. Odoo web ya incluye subdominio y conexión cifrada; por CC-001 los S/ 60 quedan por confirmar y se reservan para la suscripción.',
             cantidad: '—',
             costo: 60,
             origen: 'Adquirido',
@@ -373,13 +373,13 @@ export const CATEGORIAS: Categoria[] = [
           },
           {
             codigo: 'R5.1.3',
-            nombre: 'Odoo Online · plan Estándar',
+            nombre: 'Odoo web · plan Standard',
             descripcion:
-              'Plan de pago que incluye Inventario. No se contrata durante el proyecto; queda como posibilidad posterior, a cargo de Roma Bag\'s.',
-            cantidad: 'Por usuario al mes · sin contratar',
+              'Plan de pago que incluye Inventario, asignado al periodo del proyecto por CC-001. Todavía sin contratar: la Gerencia decide usuarios y pago por el proceso 1.8.',
+            cantidad: '≈ USD 8,95 por usuario al mes (pago anual) · sin contratar',
             costo: 0,
             origen: 'Proyección',
-            uso: 'Posterior al proyecto',
+            uso: 'Desde 1.4.4, al contratarse',
             proyeccion: true,
           },
         ],

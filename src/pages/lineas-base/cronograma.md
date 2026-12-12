@@ -37,9 +37,8 @@ Las actividades de seguimiento de 1.1 son recurrentes: su ventana no equivale a 
 | 1.5.21 | Gate 3 · Acta de conformidad y cierre | 21/04/2027 |
 | 1.5.23 | Archivo administrativo y fin del proyecto | 26/04/2027 |
 
-**V1.1 (SC-03):** las fechas de las fases y de los hitos no cambian. El cambio a Odoo Online se gestionó del 01/12 al
-10/12/2026. Cambian los nombres de 1.4.3, 1.4.4, 1.4.9, 1.4.10, 1.5.10 y 1.5.12; el archivo de
-Project debe actualizarse con esos nombres.
+**V1.1 (CC-001):** las fechas de las fases, los gates y los 149 días hábiles no cambian. 1.4.4 pasa del 07/12 al 16/12 y
+1.4.5 del 15/12 al 18/12. Cambian los nombres de 1.4.3, 1.4.4, 1.4.9, 1.4.10, 1.5.10 y 1.5.12.
 
 ## Documentos
 

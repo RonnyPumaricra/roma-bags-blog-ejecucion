@@ -24,5 +24,5 @@
 | 1.4.7 | Solicitar y recibir catálogo completo de productos | 0 días | mié 18/11/26 | **mié 18/11/26** | — | Sí |
 | 1.4.8 | Conciliar catálogo nuevo con los datos limpios | 0 días | jue 26/11/26 | **jue 26/11/26** | — | Sí |
 | 1.2.9 | Matriz de trazabilidad y prioridades de implementación | 0 días | lun 19/10/26 | **lun 19/10/26** | — | Sí |
-| 1.4.3 | Activar y verificar Odoo Online (plan Una aplicación gratis: Ventas) | 0 días | mar 1/12/26 | **mar 1/12/26** | — | Sí |
-| 1.4.4 | Configuración inicial de Odoo Online, compañía y equipo de ventas | 0 días | lun 7/12/26 | **lun 7/12/26** | — | Sí |
+| 1.4.3 | Aprovisionar y verificar la instancia Odoo web | 0 días | mar 1/12/26 | **mar 1/12/26** | — | Sí |
+| 1.4.4 | Configuración inicial de Odoo, compañía y almacenes | 0 días | mié 16/12/26 | **mié 16/12/26** | — | No |

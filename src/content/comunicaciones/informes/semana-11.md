@@ -18,8 +18,8 @@ elaborado_por: Líder del proyecto
 
 | ID EDT | Actividad | Avance | Evidencia |
 |---|---|---|---|
-| 1.4.4 | Configuración inicial de Odoo Online, compañía y equipo de ventas | Completado (07/12) | Acta de configuración inicial |
-| — | Adendas SC-03 a 1.3.9, 1.3.12/13 y 1.3.20 | Completado (09/12) | Adendas |
+| — | Adendas CC-001 a 1.3.9, 1.3.12/13 y 1.3.20 | Completado (07/12) | Adendas |
+| — | Formatos, planes y protocolos de Integrar (1.4.4 a 1.4.29) | Preparados, pendientes de ejecución | Documentos en 1.4 |
 | — | Líneas base v1.1 | Publicadas (10/12) | Actualización de líneas base |
 
 ## 2. Estado del respaldo
@@ -32,14 +32,17 @@ Operativo en la base central del piloto, que sigue en uso junto con el Excel seg
 
 ## 4. Incidentes, cambios y decisiones
 
-Se cierra SC-03. Quedan pendientes las actividades que requieren Inventario, que no está en el plan gratuito.
+Se publican las líneas base v1.1 de CC-001. La suscripción del plan Standard sigue por decidir y condiciona 1.4.4 (16/12).
 
-**Riesgos (comité del 11/12):** 12 riesgos: 1 en rojo, 6 en amarillo y 5 en verde. La configuración inicial (1.4.4) se completó el 07/12. R-02 baja de nivel tras validar el catálogo; R-11 es nuevo (límites del plan gratuito). Detalle en 7.6.
+**Riesgos (comité del 11/12):** 12 riesgos: 1 en rojo, 8 en amarillo y 3 en verde. R-02 baja de nivel tras validar el catálogo; R-11 es nuevo (datos de clientes en servidores de terceros). Detalle en 7.6.
 
 ## 5. Acuerdos del comité
 
-- No se paga servidor, dominio ni licencias durante el desarrollo.
+- Preparar por adelantado los formatos, planes y protocolos de Integrar, para que su redacción no coincida con la temporada alta de mayoristas (febrero a mayo). Las actividades se ejecutan en las fechas del cronograma.
+
+- No se paga ninguna suscripción hasta que la Gerencia decida plan, usuarios y pago (antes del 16/12).
 
 ## 6. Próxima semana
 
-- Crear usuarios y perfiles de acceso por rol (1.4.5).
+- Decidir la suscripción y hacer la configuración inicial (1.4.4, 16/12).
+- Crear usuarios y perfiles de acceso por rol (1.4.5, 18/12).

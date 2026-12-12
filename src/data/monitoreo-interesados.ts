@@ -223,7 +223,7 @@ export const ESTADO_INICIAL: EstadoMonitoreo = {
     { id: 'H-11', fecha: '2026-11-16', interesado: 'SH-02', tipo: 'Validación', canal: 'Presencial', asistio: true, nivelObservado: 'Neutral', acuerdos: 'Evaluación de adopción: 6 consultas de stock desde el celular durante el piloto.' },
     { id: 'H-12', fecha: '2026-11-17', interesado: 'SH-01', tipo: 'Validación', canal: 'Presencial', asistio: true, nivelObservado: 'Partidario', acuerdos: 'Gate 1: aprueba el cierre de Cimentar sin condiciones e inicia Integrar.' },
     { id: 'H-13', fecha: '2026-11-17', interesado: 'SH-02', tipo: 'Validación', canal: 'Presencial', asistio: true, nivelObservado: 'Neutral', acuerdos: 'Gate 1: aprueba con acompañamiento de la adopción de Ventas y Empaque durante Integrar.' },
-    { id: 'H-14', fecha: '2026-11-30', interesado: 'SH-01', tipo: 'Reunión', canal: 'Presencial', asistio: true, nivelObservado: 'Partidario', acuerdos: 'Comité: aprueba SC-03, Odoo Online en plan gratuito y sin pagos durante el desarrollo.' },
+    { id: 'H-14', fecha: '2026-11-30', interesado: 'SH-01', tipo: 'Reunión', canal: 'Presencial', asistio: true, nivelObservado: 'Partidario', acuerdos: 'Comité: aprueba CC-001, migración a Odoo web; la suscripción del plan Standard queda por decidir.' },
     { id: 'H-15', fecha: '2026-12-04', interesado: 'SH-01', tipo: 'Validación', canal: 'Presencial', asistio: true, nivelObservado: 'Partidario', acuerdos: 'Reunión con los responsables del proyecto: valida el catálogo depurado (1.3.15).' },
   ],
 

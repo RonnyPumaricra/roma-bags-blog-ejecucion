@@ -1,6 +1,6 @@
 ---
 semana: 11
-edtCompletadas: 37
+edtCompletadas: 36
 edtAgregadas: 1
 requisitosModificados: 0
 cambiosSolicitados: 2
@@ -14,5 +14,5 @@ verificacionesQAaprobadas: 16
 aceptacionesPrimeraInspeccion: 15
 noConformidades: 1
 trazabilidadCubierta: 3
-evidencia: 'Configuración inicial de Odoo Online (1.4.4) el 07/12; líneas base v1.1 publicadas el 10/12'
+evidencia: 'Líneas base v1.1 (CC-001) publicadas el 10/12; documentos de Integrar preparados por adelantado'
 ---
