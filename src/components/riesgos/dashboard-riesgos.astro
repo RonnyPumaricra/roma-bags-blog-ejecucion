@@ -1,0 +1,319 @@
+---
+import { getCollection } from 'astro:content';
+import Semaforo from '../semaforo-riesgo.astro';
+import { formatearFecha } from '../../data/fechas';
+import { SEMANAS } from '../../data/monitoreo-comunicaciones';
+import {
+  COLORES, KPIS, colorDe, conteoColores, cumple, exposicion, finSemana, formatoValor, identificadoEn, ultimoSnapshot,
+  valoresKpi, verificarAlineacion,
+} from '../../data/monitoreo-riesgos';
+import { RIESGOS, TEXTO_ESTADO, TEXTO_SEMAFORO, puntaje, riesgoPorId, semaforo, type Nivel } from '../../data/riesgos';
+import '../monitoreo/monitoreo.css';
+import './riesgos.css';
+
+const entradas = (await getCollection('riesgos')).sort((a, b) => a.data.semana - b.data.semana);
+const ultimo = ultimoSnapshot(entradas)?.data;
+const snapshots = entradas.map((e) => e.data).filter((s) => !ultimo || s.semana <= ultimo.semana);
+if (ultimo) verificarAlineacion(ultimo);
+
+const anterior = snapshots.length > 1 ? snapshots.at(-2)! : null;
+const valores = ultimo ? valoresKpi(snapshots, ultimo) : null;
+const valoresPrev = anterior ? valoresKpi(snapshots, anterior) : null;
+
+// Evolución semanal: barras apiladas por color, en las 30 semanas del proyecto
+const conteos = new Map(snapshots.map((s) => [s.semana, conteoColores(s)]));
+const MAXR = Math.max(RIESGOS.length, ...snapshots.map((s) => s.evaluaciones.length));
+const M = { izq: 30, der: 10, arriba: 12, abajo: 24 };
+const ANCHO = 680;
+const ALTO = 200;
+const anchoPlot = ANCHO - M.izq - M.der;
+const altoPlot = ALTO - M.arriba - M.abajo;
+const banda = anchoPlot / SEMANAS.length;
+const alto = (n: number) => (n / MAXR) * altoPlot;
+const marcas = Array.from({ length: Math.floor(MAXR / 4) + 1 }, (_, i) => i * 4);
+
+// Mapa de calor de la última revisión
+const niveles: Nivel[] = [1, 2, 3, 4, 5];
+const enCelda = (p: number, i: number) =>
+  ultimo ? ultimo.evaluaciones.filter((e) => e.probabilidad === p && e.impacto === i).map((e) => e.id) : [];
+
+// Cambios de nivel frente a la revisión anterior
+const cambios = ultimo
+  ? ultimo.evaluaciones.flatMap((e) => {
+      const prev = anterior?.evaluaciones.find((x) => x.id === e.id);
+      const ahora = puntaje(e.probabilidad, e.impacto);
+      if (!prev) return [{ id: e.id, antes: null, ahora, motivo: 'Nuevo en el registro' }];
+      const antes = puntaje(prev.probabilidad, prev.impacto);
+      if (antes === ahora && prev.estado === e.estado) return [];
+      const motivo =
+        ahora > antes ? 'Sube' : ahora < antes ? 'Baja' : `Pasa de ${TEXTO_ESTADO[prev.estado].toLowerCase()} a ${TEXTO_ESTADO[e.estado].toLowerCase()}`;
+      return [{ id: e.id, antes, ahora, motivo }];
+    })
+  : [];
+
+const respuestas = snapshots.flatMap((s) => s.respuestas.map((r) => ({ ...r, semana: s.semana })));
+const hasta = ultimo ? finSemana(ultimo.semana) : '';
+const estadoRespuesta = (r: (typeof respuestas)[number]) =>
+  r.ejecutada ? (r.ejecutada <= r.vence ? 'ok' : 'warn') : r.vence < hasta ? 'bad' : 'info';
+const TEXTO_RESP = { ok: 'Ejecutada a tiempo', warn: 'Ejecutada con atraso', bad: 'Vencida', info: 'En plazo' };
+---
+
+<div class="monitoreo riesgos-dash">
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Indicadores de riesgos · 7.6 Monitorear los Riesgos</h2>
+        <p>
+          {ultimo
+            ? `Semana ${ultimo.semana}, revisión del comité del ${formatearFecha(ultimo.revision)}. Calculados a partir del snapshot semanal de src/content/riesgos.`
+            : 'Sin revisiones publicadas.'}
+        </p>
+      </div>
+    </div>
+
+    <section class="kpis" aria-label="Indicadores de monitoreo de los riesgos">
+      {
+        KPIS.map((k) => {
+          const v = valores ? valores[k.id] : null;
+          const tono = v === null ? '' : cumple(k.id, v, valoresPrev ? valoresPrev[k.id] : null) ? 'ok' : 'bad';
+          const prev = valoresPrev ? valoresPrev[k.id] : null;
+          return (
+            <div class={`kpi ${tono}`}>
+              <div class="titulo">{k.nombre}</div>
+              <div class="valor num">{v === null ? '—' : formatoValor(k, v)}</div>
+              <div class="nota">
+                Meta {k.metaTexto}{tono === 'ok' ? ' · cumple' : tono === 'bad' ? ' · no cumple' : ''}
+                {prev !== null && ` · semana anterior: ${formatoValor(k, prev)}`}
+              </div>
+            </div>
+          );
+        })
+      }
+    </section>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Evolución semanal por color</h2>
+        <p>Riesgos del registro en rojo, amarillo y verde en cada revisión del comité. El registro se abrió el 30/11/2026 con SC-03.</p>
+      </div>
+    </div>
+    <div class="grafico-wrap">
+      <svg class="grafico" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label="Riesgos por color en cada semana">
+        {
+          marcas.map((v) => (
+            <>
+              <line x1={M.izq} y1={M.arriba + altoPlot - alto(v)} x2={ANCHO - M.der} y2={M.arriba + altoPlot - alto(v)} class="grid" />
+              <text x={M.izq - 6} y={M.arriba + altoPlot - alto(v) + 4} text-anchor="end" class="eje-texto">{v}</text>
+            </>
+          ))
+        }
+        {
+          SEMANAS.map((s, i) => {
+            const c = conteos.get(s.semana);
+            const x = M.izq + i * banda + banda * 0.18;
+            let y = M.arriba + altoPlot;
+            return (
+              <g>
+                {c &&
+                  [...COLORES].reverse().map((color) => {
+                    const h = alto(c[color]);
+                    y -= h;
+                    return h > 0 ? <rect x={x} y={y} width={banda * 0.64} height={h} class={`barra ${color}`} /> : null;
+                  })}
+                {c && <text x={x + banda * 0.32} y={y - 4} text-anchor="middle" class="valor-texto">{c.rojo + c.amarillo + c.verde}</text>}
+                <title>{c ? `Semana ${s.semana}: ${c.rojo} rojo, ${c.amarillo} amarillo, ${c.verde} verde` : `Semana ${s.semana}: sin revisión`}</title>
+              </g>
+            );
+          })
+        }
+        <text x={M.izq} y={ALTO - 4} class="eje-texto">Semana 1</text>
+        <text x={ANCHO - M.der} y={ALTO - 4} text-anchor="end" class="eje-texto">Semana {SEMANAS.length}</text>
+      </svg>
+    </div>
+    <p class="leyenda-grafico">
+      {COLORES.map((c) => <span><i class={c}></i>{TEXTO_SEMAFORO[c]}</span>)}
+    </p>
+  </section>
+
+  <section class="panel dos">
+    <div>
+      <div class="panel-h">
+        <div>
+          <h2>Mapa de calor</h2>
+          <p>Probabilidad × impacto en la última revisión.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="mapa">
+          <thead><tr><th>P \ I</th>{niveles.map((i) => <th>{i}</th>)}</tr></thead>
+          <tbody>
+            {
+              [...niveles].reverse().map((p) => (
+                <tr>
+                  <th>{p}</th>
+                  {niveles.map((i) => (
+                    <td class={semaforo(p * i)}>
+                      <span class="pt">{p * i}</span>
+                      {enCelda(p, i).map((id) => <b>{id}</b>)}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="panel-h">
+        <div>
+          <h2>Cambios frente a la semana anterior</h2>
+          <p>{anterior ? `Comparado con la revisión del ${formatearFecha(anterior.revision)}.` : 'Primera revisión del registro.'}</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Riesgo</th><th>Antes</th><th>Ahora</th><th>Cambio</th></tr></thead>
+          <tbody>
+            {cambios.length === 0 && <tr><td colspan="4" class="muted">Sin cambios de nivel.</td></tr>}
+            {
+              cambios.map((c) => (
+                <tr>
+                  <td><strong>{c.id}</strong> <span class="muted">{riesgoPorId(c.id)?.nombre}</span></td>
+                  <td>{c.antes === null ? '—' : <Semaforo puntaje={c.antes} />}</td>
+                  <td><Semaforo puntaje={c.ahora} /></td>
+                  <td>{c.motivo}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Historial por riesgo</h2>
+        <p>Nivel de cada riesgo en cada revisión del comité y su estado actual.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Riesgo</th>
+            <th>Identificado</th>
+            {snapshots.map((s) => <th>S{s.semana}</th>)}
+            <th>Estado</th>
+            <th>Dueño</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            RIESGOS.map((r) => {
+              const sem = identificadoEn(snapshots, r.id);
+              return (
+                <tr>
+                  <td><strong>{r.id}</strong> {r.nombre}</td>
+                  <td>{sem ? `Semana ${sem}` : '—'}</td>
+                  {snapshots.map((s) => {
+                    const e = s.evaluaciones.find((x) => x.id === r.id);
+                    return <td>{e ? <Semaforo puntaje={puntaje(e.probabilidad, e.impacto)} /> : <span class="muted">—</span>}</td>;
+                  })}
+                  <td>{TEXTO_ESTADO[r.estado]}</td>
+                  <td>{r.responsable}</td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div>
+        <h2>Respuestas comprometidas</h2>
+        <p>Acciones del plan de respuesta. Cumplen si se ejecutan hasta su fecha de vencimiento.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Riesgo</th><th>Acción</th><th>Vence</th><th>Ejecutada</th><th>Estado</th></tr></thead>
+        <tbody>
+          {
+            respuestas.map((r) => {
+              const e = estadoRespuesta(r);
+              return (
+                <tr>
+                  <td><strong>{r.riesgo}</strong></td>
+                  <td>{r.accion}</td>
+                  <td>{formatearFecha(r.vence)}</td>
+                  <td>{r.ejecutada ? formatearFecha(r.ejecutada) : '—'}</td>
+                  <td><span class={`pill ${e}`}>{TEXTO_RESP[e]}</span></td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div><h2>Registro semanal</h2></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Semana</th><th>Comité</th><th class="num">Rojo</th><th class="num">Amarillo</th><th class="num">Verde</th><th class="num">Exposición</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          {
+            snapshots.map((s) => {
+              const c = conteoColores(s);
+              return (
+                <tr>
+                  <td class="num">{s.semana}</td>
+                  <td>{formatearFecha(s.revision)}</td>
+                  <td class="num">{c.rojo}</td>
+                  <td class="num">{c.amarillo}</td>
+                  <td class="num">{c.verde}</td>
+                  <td class="num">{exposicion(s)}</td>
+                  <td>{s.evidencia ?? '—'}</td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <div><h2>Cómo se calcula cada indicador</h2></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicador</th><th>Meta</th><th>Fórmula</th><th>Fuente</th></tr></thead>
+        <tbody>
+          {
+            KPIS.map((k) => (
+              <tr>
+                <td><strong>{k.nombre}</strong></td>
+                <td>{k.metaTexto}</td>
+                <td>{k.formula}</td>
+                <td>{k.fuente}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

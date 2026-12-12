@@ -43,16 +43,16 @@ type Fila = [string, string, AreaId, DominioId, Estado, number, number];
 
 const FILAS: Fila[] = [
   ['1.4', 'Gestionar la Ejecución del Proyecto', 'eje', 'gob', 'ok', 170, 70],
-  ['1.5', 'Gestionar el Aseguramiento de la Calidad', 'eje', 'gob', 'pen', 50, 170],
-  ['1.6', 'Gestionar el Conocimiento del Proyecto', 'eje', 'gob', 'pen', 290, 170],
-  ['7.5', 'Implementar la Respuesta a los Riesgos', 'eje', 'rie', 'pen', 170, 280],
-  ['5.4', 'Gestionar el Involucramiento de los/las Interesados/as', 'eje', 'int', 'pen', 50, 384],
-  ['5.5', 'Gestionar las Comunicaciones', 'eje', 'int', 'pen', 50, 464],
+  ['1.5', 'Gestionar el Aseguramiento de la Calidad', 'eje', 'gob', 'cur', 50, 170],
+  ['1.6', 'Gestionar el Conocimiento del Proyecto', 'eje', 'gob', 'cur', 290, 170],
+  ['7.5', 'Implementar la Respuesta a los Riesgos', 'eje', 'rie', 'cur', 170, 280],
+  ['5.4', 'Gestionar el Involucramiento de los/las Interesados/as', 'eje', 'int', 'cur', 50, 384],
+  ['5.5', 'Gestionar las Comunicaciones', 'eje', 'int', 'cur', 50, 464],
   ['6.3', 'Adquirir Recursos', 'eje', 'rec', 'cur', 290, 384],
   ['6.4', 'Liderar al Equipo', 'eje', 'rec', 'cur', 290, 464],
 
-  ['1.7', 'Monitorear y Controlar el Desempeño del Proyecto', 'mon', 'gob', 'pen', 730, 282],
-  ['1.8', 'Evaluar e Implementar Cambios', 'mon', 'gob', 'pen', 730, 362],
+  ['1.7', 'Monitorear y Controlar el Desempeño del Proyecto', 'mon', 'gob', 'cur', 730, 282],
+  ['1.8', 'Evaluar e Implementar Cambios', 'mon', 'gob', 'cur', 730, 362],
   ['2.5', 'Monitorear y Controlar el Alcance', 'mon', 'alc', 'cur', 600, 70],
   ['2.6', 'Validar el Alcance', 'mon', 'alc', 'cur', 600, 150],
   ['3.3', 'Monitorear y Controlar el Cronograma', 'mon', 'cro', 'cur', 860, 70],
@@ -60,7 +60,7 @@ const FILAS: Fila[] = [
   ['5.6', 'Monitorear el Involucramiento de los/las Interesados/as', 'mon', 'int', 'cur', 600, 494],
   ['5.7', 'Monitorear las Comunicaciones', 'mon', 'int', 'cur', 600, 574],
   ['6.5', 'Monitorear y Controlar los Recursos', 'mon', 'rec', 'cur', 860, 494],
-  ['7.6', 'Monitorear los Riesgos', 'mon', 'rie', 'pen', 860, 590],
+  ['7.6', 'Monitorear los Riesgos', 'mon', 'rie', 'cur', 860, 590],
 
   ['1.9', 'Cerrar el Proyecto o Fase', 'cie', 'gob', 'pen', 170, 626],
 ];

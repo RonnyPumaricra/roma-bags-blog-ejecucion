@@ -11,15 +11,18 @@
 | 1.3.9 | Validar compatibilidad del modelo con Odoo | 0 días | mar 27/10/26 | **mar 27/10/26** | 27 | Si |
 | 1.3.16 | Desplegar base central del piloto con respaldo | 0 días | vie 30/10/26 | **vie 30/10/26** | 28;32 | Sí |
 | 1.3.17 | Configurar reglas de validación de captura del piloto | 0 días | jue 5/11/26 | **jue 5/11/26** | 35;26 | Sí |
-| 1.3.15 | Validar catálogo depurado con Data Owners | 0 días | vie 6/11/26 | **vie 6/11/26** | 33 | No |
+| 1.3.15 | Validar catálogo depurado con Data Owners | 0 días | vie 6/11/26 | **vie 6/11/26** | 33 | Sí |
 | 1.3.20 | Protocolo de coexistencia con Excel y corte a Odoo | 0 días | vie 6/11/26 | **vie 6/11/26** | 30;32 | Sí |
 | 1.3.18 | Configurar consulta de stock desde celular | 0 días | mar 10/11/26 | **mar 10/11/26** | 35;23 | Sí |
 | 1.3.21 | Piloto de captura real limitada en base central | 0 días | mié 11/11/26 | **mié 11/11/26** | 35;33 | Sí |
 | 1.3.19 | Prueba cronometrada de consulta de stock | 0 días | jue 12/11/26 | **jue 12/11/26** | 36 | Sí |
-| 1.3.22 | Verificar consistencia de registros del piloto | 0 días | jue 12/11/26 | **jue 12/11/26** | 35;33 | Pendiente |
+| 1.3.22 | Verificar consistencia de registros del piloto | 0 días | jue 12/11/26 | **jue 12/11/26** | 35;33 | Sí |
 | 1.3.23 | Evaluar adopción y documentar incidencias del piloto | 0 días | lun 16/11/26 | **lun 16/11/26** | — | Sí |
 | 1.3.24 | GATE 1 · Aprobación Cimentar | 0 días | mar 17/11/26 | **mar 17/11/26** | — | Sí |
 | 1.4.1 | Seleccionar y contratar servidor de despliegue | 0 días | mié 18/11/26 | **mié 18/11/26** | — | Sí |
 | 1.4.2 | Instalar SO y dependencias en servidor | 0 días | sáb 28/11/26 | **sáb 28/11/26** | — | Sí |
 | 1.4.7 | Solicitar y recibir catálogo completo de productos | 0 días | mié 18/11/26 | **mié 18/11/26** | — | Sí |
 | 1.4.8 | Conciliar catálogo nuevo con los datos limpios | 0 días | jue 26/11/26 | **jue 26/11/26** | — | Sí |
+| 1.2.9 | Matriz de trazabilidad y prioridades de implementación | 0 días | lun 19/10/26 | **lun 19/10/26** | — | Sí |
+| 1.4.3 | Activar y verificar Odoo Online (plan Una aplicación gratis: Ventas) | 0 días | mar 1/12/26 | **mar 1/12/26** | — | Sí |
+| 1.4.4 | Configuración inicial de Odoo Online, compañía y equipo de ventas | 0 días | lun 7/12/26 | **lun 7/12/26** | — | Sí |

@@ -149,11 +149,12 @@ export const CALENDARIOS: { recurso: string; dias: string; horario: string; vent
     notas: 'Acceso coordinado con el Socio de Producción.',
   },
   {
-    recurso: 'VPS / hosting de Odoo (R4.2.1)',
+    recurso: 'Odoo Online (R5.1.1)',
     dias: 'Todos los días',
     horario: '24/7',
-    ventana: '5 meses desde la fase 1.4 (18/11/2026)',
-    notas: 'Contratación mensual; se renueva hasta la salida en vivo y el cierre.',
+    ventana: 'Desde el 01/12/2026 hasta el cierre',
+    notas:
+      'Reemplaza a la VM de Azure desde el 01/12/2026 (SC-03). Plan gratuito con la app Ventas, sin costo.',
   },
 ];
 
@@ -199,7 +200,15 @@ export const ACTUALIZACIONES_63: { documento: string; cambio: string }[] = [
     documento: 'Registro de interesados',
     cambio: 'El Comité de Datos (Data Owners) queda designado en 1.3.5 como contraparte para validar el catálogo.',
   },
-  { documento: 'Línea base de costos y RBS', cambio: 'Sin cambios: las asignaciones cuadran con los costos directos de S/ 40.365,00.' },
+  {
+    documento: 'Solicitud de cambio SC-03',
+    cambio:
+      'Odoo Online en plan gratuito reemplaza a Odoo Community en servidor. No se contratan R4.2.1 ni el dominio con SSL (S/ 260 de ahorro).',
+  },
+  {
+    documento: 'Línea base de costos y RBS',
+    cambio: 'V1.1 (SC-03): sin cambio de montos; los costos directos siguen en S/ 40.365,00 y los S/ 260 quedan sin gastar.',
+  },
 ];
 
 // 6.4 Liderar al Equipo: evaluaciones de desempeño (escala 1–5) en dos rondas
@@ -224,7 +233,8 @@ export const CAPACITACIONES: { fecha: string; tema: string; dirigida: string; es
   { fecha: '2026-10-02', tema: 'Uso de Microsoft Project y línea base del cronograma', dirigida: 'Todo el equipo', estado: 'Realizada' },
   { fecha: '2026-10-23', tema: 'Reglas de calidad de datos y diccionario', dirigida: 'Analistas de Sistemas y Calidad', estado: 'Realizada' },
   { fecha: '2026-11-13', tema: 'Módulos de Inventario y Ventas de Odoo Community', dirigida: 'Analistas de Sistemas e Infraestructura', estado: 'Realizada' },
-  { fecha: '2026-11-27', tema: 'Despliegue de Odoo en VPS y respaldos', dirigida: 'Analista de Infraestructura', estado: 'Programada' },
+  // Reprogramada por SC-03: reemplaza a «Despliegue de Odoo en VPS y respaldos» (27/11/2026)
+  { fecha: '2026-12-14', tema: 'Administración de Odoo Online: usuarios, base de pruebas y descarga de respaldos', dirigida: 'Analistas de Sistemas e Infraestructura', estado: 'Programada' },
 ];
 
 /** Indicadores de desempeño del equipo (S09: habilidades, competencias, rotación y cohesión) */

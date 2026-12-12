@@ -1,0 +1,54 @@
+---
+import Proceso from '../../layouts/Proceso.astro';
+import { formatearFecha } from '../../data/fechas';
+import { ESTADO_INICIAL } from '../../data/monitoreo-interesados';
+
+const { interesados, historial, objeciones } = ESTADO_INICIAL;
+const nombre = (id: string) => interesados.find((i) => i.id === id)?.nombre ?? id;
+---
+
+<Proceso frontmatter={{ id: '5.4', editado: '2026-12-05' }}>
+  <h2>Desarrollo en el proyecto</h2>
+  <p>
+    El involucramiento se gestiona con las estrategias del <a href="/plan-direccion/involucramiento-interesados">Plan de
+    involucramiento de los interesados</a>: reuniones y validaciones con la Gerencia, demostraciones en el taller para
+    el Socio de Producción y el personal, y respuesta a cada objeción en la siguiente sesión. La evolución de los niveles
+    se mide en <a href="/proceso/5.6">5.6 Monitorear el Involucramiento</a>.
+  </p>
+
+  <h2>Nivel actual y deseado</h2>
+  <table>
+    <thead><tr><th>Interesado</th><th>Estrategia</th><th>Antes</th><th>Actual</th><th>Deseado</th></tr></thead>
+    <tbody>
+      {interesados.map((i) => (
+        <tr><td><strong>{i.id}</strong> {i.nombre}</td><td>{i.estrategia}</td><td>{i.nivelAnterior}</td><td>{i.nivelActual}</td><td>{i.nivelDeseado}</td></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Acciones realizadas</h2>
+  <table>
+    <thead><tr><th>Fecha</th><th>Interesado</th><th>Acción</th><th>Canal</th><th>Acuerdos</th></tr></thead>
+    <tbody>
+      {historial.map((h) => (
+        <tr>
+          <td>{formatearFecha(h.fecha)}</td>
+          <td>{nombre(h.interesado)}</td>
+          <td>{h.tipo}{h.asistio ? '' : ' (no asistió)'}</td>
+          <td>{h.canal}</td>
+          <td>{h.acuerdos}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Objeciones atendidas</h2>
+  <table>
+    <thead><tr><th>N.º</th><th>Objeción</th><th>Respuesta</th><th>Estado</th></tr></thead>
+    <tbody>
+      {objeciones.map((o) => (
+        <tr><td>{o.id}</td><td>{o.descripcion}</td><td>{o.respuesta}</td><td>{o.resuelta ? 'Resuelta' : 'Abierta'}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</Proceso>

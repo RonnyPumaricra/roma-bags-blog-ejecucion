@@ -1,0 +1,55 @@
+---
+import Proceso from '../../layouts/Proceso.astro';
+import { getCollection } from 'astro:content';
+import { formatearFecha } from '../../data/fechas';
+import { slugSemana } from '../../data/monitoreo-comunicaciones';
+
+const informes = (await getCollection('informes')).map((e) => e.data).sort((a, b) => a.semana - b.semana);
+const gates = (await getCollection('gates')).map((e) => e.data);
+---
+
+<Proceso frontmatter={{ id: '5.5', editado: '2026-12-07' }}>
+  <h2>Desarrollo en el proyecto</h2>
+  <p>
+    Las comunicaciones se gestionan según el <a href="/plan-direccion/gestion-comunicaciones">Plan de gestión de las
+    comunicaciones</a>: un informe semanal para la Gerencia y el Socio de Producción, mensajes por WhatsApp para avisos
+    del día, reuniones presenciales en el taller para validaciones y un informe por cada gate. La medición del
+    cumplimiento está en <a href="/proceso/5.7">5.7 Monitorear las Comunicaciones</a>.
+  </p>
+
+  <h2>Informes semanales enviados</h2>
+  <table>
+    <thead><tr><th>Semana</th><th>Enviado</th><th>Evidencia</th><th>Archivo</th></tr></thead>
+    <tbody>
+      {informes.map((i) => (
+        <tr>
+          <td>{i.semana}</td>
+          <td>{formatearFecha(i.fecha_envio)}</td>
+          <td>{i.evidencia || '—'}</td>
+          <td><a href={`/proceso/5.7/${slugSemana(i.semana)}.md`}>.md</a></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Informes de gate</h2>
+  <table>
+    <thead><tr><th>Gate</th><th>Fecha</th><th>Asistencia</th><th>Archivo</th></tr></thead>
+    <tbody>
+      {gates.map((g) => (
+        <tr>
+          <td>Gate {g.gate}</td>
+          <td>{formatearFecha(g.fecha)}</td>
+          <td>{g.asistencia.presentes.length} de {g.asistencia.requeridos.length}</td>
+          <td><a href={`/proceso/5.7/gate-${g.gate}.md`}>.md</a></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Ajustes a la comunicación</h2>
+  <ul>
+    <li>Los avisos de pruebas en el taller se envían con una semana de anticipación, a pedido del Socio de Producción en la encuesta del Gate 1.</li>
+    <li>Desde el cambio SC-03 (30/11), los informes incluyen el estado de Odoo Online y el resumen del registro de riesgos.</li>
+  </ul>
+</Proceso>

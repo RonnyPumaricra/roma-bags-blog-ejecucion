@@ -1,0 +1,60 @@
+---
+import Proceso from '../../layouts/Proceso.astro';
+import Semaforo from '../../components/semaforo-riesgo.astro';
+import { getCollection } from 'astro:content';
+import { formatearFecha } from '../../data/fechas';
+import { RIESGOS, puntaje, TEXTO_ESTADO } from '../../data/riesgos';
+
+const semanas = (await getCollection('riesgos')).sort((a, b) => a.data.semana - b.data.semana);
+const respuestas = semanas.flatMap((s) => s.data.respuestas);
+const orden = [...RIESGOS].sort((a, b) => puntaje(b.probabilidad, b.impacto) - puntaje(a.probabilidad, a.impacto));
+---
+
+<Proceso frontmatter={{ id: '7.5', editado: '2026-12-11' }}>
+  <h2>Desarrollo en el proyecto</h2>
+  <p>
+    Las respuestas se implementan según el <a href="/plan-direccion/gestion-riesgos">Plan de gestión de los riesgos</a>.
+    Cada riesgo tiene un dueño que ejecuta la respuesta cuando se cumple su disparador, y el comité semanal revisa que
+    se haya ejecutado a tiempo. El seguimiento de los indicadores está en
+    <a href="/proceso/7.6">7.6 Monitorear los Riesgos</a>.
+  </p>
+
+  <h2>Respuestas ejecutadas</h2>
+  <table>
+    <thead><tr><th>Riesgo</th><th>Acción</th><th>Vence</th><th>Ejecutada</th></tr></thead>
+    <tbody>
+      {respuestas.map((r) => (
+        <tr>
+          <td><strong>{r.riesgo}</strong></td>
+          <td>{r.accion}</td>
+          <td>{formatearFecha(r.vence)}</td>
+          <td>{r.ejecutada ? formatearFecha(r.ejecutada) : 'En plazo'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Respuesta vigente por riesgo</h2>
+  <table>
+    <thead><tr><th>Riesgo</th><th>Nivel</th><th>Estrategia</th><th>Respuesta</th><th>Dueño</th><th>Estado</th></tr></thead>
+    <tbody>
+      {orden.map((r) => (
+        <tr>
+          <td><strong>{r.id}</strong> {r.nombre}</td>
+          <td><Semaforo puntaje={puntaje(r.probabilidad, r.impacto)} conPuntaje /></td>
+          <td>{r.estrategia}</td>
+          <td>{r.respuesta}</td>
+          <td>{r.responsable}</td>
+          <td>{TEXTO_ESTADO[r.estado]}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Escalamiento de R-04</h2>
+  <p>
+    R-04 (el plan gratuito de Odoo Online no incluye Inventario) nació en rojo el 30/11 y se escaló a la Gerencia en el
+    mismo comité. La Gerencia aceptó trabajar solo con Ventas durante el desarrollo y decidir la contratación del plan
+    Estándar antes del 18/01/2027, cuando empiezan las actividades de inventario de Integrar.
+  </p>
+</Proceso>

@@ -157,4 +157,36 @@ const costos = defineCollection({
   }),
 });
 
-export const collections = { informes, gates, alcance, recursos, cronograma, costos };
+// Riesgos (proceso 7.6). Un snapshot por comité semanal: cómo quedó evaluado cada riesgo del registro
+// (src/data/riesgos.ts), las respuestas comprometidas y los escalamientos de riesgos en rojo.
+const nivel = z.number().int().min(1).max(5);
+
+const riesgos = defineCollection({
+  loader: glob({ pattern: '[^_]*.md', base: './src/content/riesgos' }),
+  schema: z.object({
+    semana: z.number().int().min(1).max(30),
+    // Fecha del comité en que se revisó el registro
+    revision: fecha,
+    evaluaciones: z
+      .array(
+        z.object({
+          id: z.string().regex(/^R-\d{2}$/, 'Usa un código del registro, p. ej. R-04'),
+          probabilidad: nivel,
+          impacto: nivel,
+          estado: z.enum(['activo', 'vigilancia', 'controlado']),
+        }),
+      )
+      .min(1),
+    // Respuestas comprometidas: cumple si `ejecutada` es, a más tardar, `vence`
+    respuestas: z
+      .array(z.object({ riesgo: z.string(), accion: z.string(), vence: fecha, ejecutada: fecha.optional() }))
+      .default([]),
+    // Riesgos que pasaron a rojo: cumple si se escalaron a la Gerencia en 24 horas o menos
+    escalamientos: z
+      .array(z.object({ riesgo: z.string(), detectado: fechaHora, escalado: fechaHora.optional() }))
+      .default([]),
+    evidencia,
+  }),
+});
+
+export const collections = { informes, gates, alcance, recursos, cronograma, costos, riesgos };

@@ -1,0 +1,29 @@
+---
+// Etiqueta verde / amarillo / rojo de un riesgo según su puntaje (probabilidad × impacto)
+import { TEXTO_SEMAFORO, semaforo } from '../data/riesgos';
+
+interface Props {
+  puntaje: number;
+  /** Muestra el puntaje junto al color */
+  conPuntaje?: boolean;
+}
+
+const { puntaje, conPuntaje = true } = Astro.props;
+const color = semaforo(puntaje);
+---
+
+<span class:list={['sem', color]}>{TEXTO_SEMAFORO[color]}{conPuntaje && ` · ${puntaje}`}</span>
+
+<style>
+  .sem {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .verde { background: #d8f2df; color: #155c2a; }
+  .amarillo { background: #fdf0c4; color: #6b4e00; }
+  .rojo { background: #fbd7d5; color: #8c1d18; }
+</style>

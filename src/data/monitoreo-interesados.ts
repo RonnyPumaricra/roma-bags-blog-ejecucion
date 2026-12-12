@@ -3,7 +3,9 @@
 // Datos de ejemplo coherentes con el Plan de involucramiento de los interesados.
 
 /** Fecha contra la que se calculan vencimientos y antigüedad de las evaluaciones */
-export const FECHA_CORTE = '2026-11-28';
+import { riesgoPorId } from './riesgos';
+
+export const FECHA_CORTE = '2026-12-11';
 
 export const NIVELES = ['Desconocedor', 'Reacio', 'Neutral', 'Partidario', 'Líder'] as const;
 export type Nivel = (typeof NIVELES)[number];
@@ -135,7 +137,7 @@ export const ESTADO_INICIAL: EstadoMonitoreo = {
     {
       id: 'SH-01', nombre: 'Gerencia General', detalle: 'Natalie · patrocinadora', prioridad: 1,
       estrategia: 'Gestionar de cerca', nivelActual: 'Partidario', nivelAnterior: 'Partidario', nivelDeseado: 'Líder',
-      ultimaEvaluacion: '2026-11-17',
+      ultimaEvaluacion: '2026-12-04',
     },
     {
       id: 'SH-02', nombre: 'Socio de Producción', detalle: 'Jefe de Producción', prioridad: 1,
@@ -221,6 +223,8 @@ export const ESTADO_INICIAL: EstadoMonitoreo = {
     { id: 'H-11', fecha: '2026-11-16', interesado: 'SH-02', tipo: 'Validación', canal: 'Presencial', asistio: true, nivelObservado: 'Neutral', acuerdos: 'Evaluación de adopción: 6 consultas de stock desde el celular durante el piloto.' },
     { id: 'H-12', fecha: '2026-11-17', interesado: 'SH-01', tipo: 'Validación', canal: 'Presencial', asistio: true, nivelObservado: 'Partidario', acuerdos: 'Gate 1: aprueba el cierre de Cimentar sin condiciones e inicia Integrar.' },
     { id: 'H-13', fecha: '2026-11-17', interesado: 'SH-02', tipo: 'Validación', canal: 'Presencial', asistio: true, nivelObservado: 'Neutral', acuerdos: 'Gate 1: aprueba con acompañamiento de la adopción de Ventas y Empaque durante Integrar.' },
+    { id: 'H-14', fecha: '2026-11-30', interesado: 'SH-01', tipo: 'Reunión', canal: 'Presencial', asistio: true, nivelObservado: 'Partidario', acuerdos: 'Comité: aprueba SC-03, Odoo Online en plan gratuito y sin pagos durante el desarrollo.' },
+    { id: 'H-15', fecha: '2026-12-04', interesado: 'SH-01', tipo: 'Validación', canal: 'Presencial', asistio: true, nivelObservado: 'Partidario', acuerdos: 'Reunión con los responsables del proyecto: valida el catálogo depurado (1.3.15).' },
   ],
 
   objeciones: [
@@ -253,11 +257,11 @@ export const ESTADO_INICIAL: EstadoMonitoreo = {
     },
   ],
 
-  riesgos: [
-    { id: 'R-01', nombre: 'Resistencia del Socio de Producción', estado: 'vigilancia', ultimoEvento: '17/11: aprobó el Gate 1 con acompañamiento de la adopción.', respuesta: 'Acompañar la adopción en Integrar y reportarla en el informe semanal.' },
-    { id: 'R-02', nombre: 'Pérdida de confianza de la Gerencia', estado: 'vigilancia', ultimoEvento: '17/11: aprobó el Gate 1 sin condiciones.', respuesta: 'Mantener respaldos visibles y coexistencia con Excel.' },
-    { id: 'R-03', nombre: 'Percepción de vigilancia', estado: 'controlado', ultimoEvento: 'Sin señales; las metas se muestran por equipo.', respuesta: 'Comunicar las metas como apoyo al trabajo colectivo.' },
-  ],
+  // Mismo registro que el Plan de gestión de los riesgos (src/data/riesgos.ts)
+  riesgos: ['R-01', 'R-02', 'R-03'].map((id) => {
+    const r = riesgoPorId(id)!;
+    return { id: r.id, nombre: r.nombre, estado: r.estado, ultimoEvento: r.ultimoEvento, respuesta: r.respuesta };
+  }),
 
   supuestos: [
     { texto: 'La Gerencia mantiene disponibilidad semanal para validaciones.', cumple: true },
@@ -270,22 +274,22 @@ export const ESTADO_INICIAL: EstadoMonitoreo = {
     { texto: 'Incorporación de un nuevo interesado', activo: false },
     { texto: 'Cambio en el poder, interés o actitud de un interesado', activo: false },
     { texto: 'Incidente relevante', activo: false },
-    { texto: 'Cambio aprobado que afecta la operación', activo: false },
+    { texto: 'Cambio aprobado que afecta la operación', activo: true },
     { texto: 'Llegada a un gate del proyecto', activo: true },
   ],
 
   resultados: [
     {
       nombre: 'Pedidos incompletos', unidad: 'por mes', lineaBase: 9,
-      valores: [{ mes: 'Sep', valor: 8 }, { mes: 'Oct', valor: 5 }, { mes: 'Nov', valor: 2, parcial: true }],
+      valores: [{ mes: 'Sep', valor: 8 }, { mes: 'Oct', valor: 5 }, { mes: 'Nov', valor: 2 }],
     },
     {
       nombre: 'Dobles envíos', unidad: '% de pedidos', lineaBase: 20,
-      valores: [{ mes: 'Sep', valor: 18 }, { mes: 'Oct', valor: 15 }, { mes: 'Nov', valor: 12, parcial: true }],
+      valores: [{ mes: 'Sep', valor: 18 }, { mes: 'Oct', valor: 15 }, { mes: 'Nov', valor: 12 }],
     },
     {
       nombre: 'Conciliación', unidad: 'horas por semana', lineaBase: 8,
-      valores: [{ mes: 'Sep', valor: 8 }, { mes: 'Oct', valor: 6 }, { mes: 'Nov', valor: 6, parcial: true }],
+      valores: [{ mes: 'Sep', valor: 8 }, { mes: 'Oct', valor: 6 }, { mes: 'Nov', valor: 6 }],
     },
   ],
 

@@ -1,0 +1,91 @@
+/* Dashboard de riesgos (proceso 7.6): semáforo verde, amarillo y rojo */
+.riesgos-dash {
+  --verde: #2e9e55;
+  --amarillo: #e0a800;
+  --rojo: #d64541;
+}
+
+.riesgos-dash .grafico-wrap {
+  overflow-x: auto;
+}
+
+.riesgos-dash .grafico {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+}
+
+.riesgos-dash .eje-texto {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.riesgos-dash .valor-texto {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.riesgos-dash .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.riesgos-dash .barra.verde { fill: var(--verde); }
+.riesgos-dash .barra.amarillo { fill: var(--amarillo); }
+.riesgos-dash .barra.rojo { fill: var(--rojo); }
+
+.riesgos-dash .leyenda-grafico {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.riesgos-dash .leyenda-grafico i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+.riesgos-dash .leyenda-grafico i.verde { background: var(--verde); }
+.riesgos-dash .leyenda-grafico i.amarillo { background: var(--amarillo); }
+.riesgos-dash .leyenda-grafico i.rojo { background: var(--rojo); }
+
+.riesgos-dash .dos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.riesgos-dash .mapa th,
+.riesgos-dash .mapa td {
+  text-align: center;
+}
+
+.riesgos-dash .mapa td {
+  min-width: 56px;
+  height: 48px;
+  vertical-align: middle;
+}
+
+.riesgos-dash .mapa td.verde { background: #d8f2df; }
+.riesgos-dash .mapa td.amarillo { background: #fdf0c4; }
+.riesgos-dash .mapa td.rojo { background: #fbd7d5; }
+
+.riesgos-dash .mapa .pt {
+  display: block;
+  font-size: 10px;
+  color: #666;
+}
+
+.riesgos-dash .mapa b {
+  display: inline-block;
+  margin: 1px 2px;
+  font-size: 11px;
+  color: #222;
+}

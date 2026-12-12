@@ -90,6 +90,12 @@ El desglose completo del trabajo está en la [línea base del alcance](/lineas-b
 | Herramientas intuitivas que no entorpezcan la atención al cliente. | Cero errores críticos en la UAT antes del reemplazo. |
 | Sin área de TI; el soporte posterior al cierre queda fuera del alcance. | Coexistencia planificada con Excel para reducir la resistencia al cambio. |
 
+## Cambios aprobados
+
+El acta firmada no se modifica. Los cambios que aprobó la Gerencia después de la firma están en
+[1.8 Evaluar e Implementar Cambios](/proceso/1.8). Entre ellos está SC-03 (30/11/2026): Odoo Online reemplaza a
+Odoo Community en servidor propio.
+
 ## Documentos
 
 - [Acta de constitución del proyecto.pdf](/documentos/acta-constitucion/acta-constitucion.pdf)

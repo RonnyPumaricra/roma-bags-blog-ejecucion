@@ -1,0 +1,74 @@
+---
+import Proceso from '../../layouts/Proceso.astro';
+import { getCollection } from 'astro:content';
+import { formatearFecha } from '../../data/fechas';
+import { indice, porcentaje, soles0, ultimaSemana } from '../../data/monitoreo-evm';
+import * as Cro from '../../data/monitoreo-cronograma';
+import * as Cos from '../../data/monitoreo-costos';
+import * as Alc from '../../data/monitoreo-alcance';
+import * as Rie from '../../data/monitoreo-riesgos';
+import { resumenKpis } from '../../data/monitoreo-comunicaciones';
+import { SOLICITUDES_CAMBIO } from '../../data/cambios';
+import '../../components/monitoreo/monitoreo.css';
+
+const [cro, rec, cos, alc, rie, inf, gat] = await Promise.all(
+  ['cronograma', 'recursos', 'costos', 'alcance', 'riesgos', 'informes', 'gates'].map((c) => getCollection(c as any)),
+) as any[];
+const semana = Math.min(ultimaSemana(cro) ?? 0, ultimaSemana(rec) ?? 0, ultimaSemana(cos) ?? 0, ultimaSemana(alc) ?? 0);
+const de = (xs: any[]) => xs.find((x) => x.data.semana === semana)?.data;
+const a = de(alc);
+const vc = Cro.valoresKpi(de(cro), a.edtCompletadas);
+const vf = Cos.valoresKpi(de(cro), de(rec), de(cos));
+const va = Alc.valoresKpi(a);
+const riesgos = (rie as any[]).map((e) => e.data).sort((x, y) => x.semana - y.semana);
+const ur = riesgos.at(-1);
+const vr = Rie.valoresKpi(riesgos, ur);
+const k = Object.fromEntries(resumenKpis(inf.map((e: any) => e.data), gat.map((e: any) => e.data)).map((r) => [r.kpi.id, r]));
+
+const filas = [
+  { area: 'Alcance', proceso: '2.5', indicador: 'Actividades del EDT completadas', valor: `${a.edtCompletadas} de ${Alc.EDT_TOTAL} (${porcentaje(va.cumplimientoFisico)})`, ok: true },
+  { area: 'Cronograma', proceso: '3.3', indicador: 'SPI', valor: indice(vc.spi), ok: Cro.cumple('spi', vc) },
+  { area: 'Cronograma', proceso: '3.3', indicador: 'Hitos a tiempo', valor: porcentaje(vc.hitosATiempo), ok: Cro.cumple('hitosATiempo', vc) },
+  { area: 'Cronograma', proceso: '3.3', indicador: 'Fin pronosticado', valor: formatearFecha(vc.finPronosticado), ok: Cro.cumple('finPronosticado', vc) },
+  { area: 'Finanzas', proceso: '4.4', indicador: 'CPI', valor: indice(vf.cpi), ok: Cos.cumple('cpi', vf) },
+  { area: 'Finanzas', proceso: '4.4', indicador: 'EAC frente al BAC', valor: `${soles0(vf.eac)}`, ok: Cos.cumple('eac', vf) },
+  { area: 'Finanzas', proceso: '4.4', indicador: 'Contingencia usada', valor: porcentaje(vf.contingencia), ok: Cos.cumple('contingencia', vf) },
+  { area: 'Calidad', proceso: '1.5', indicador: 'No conformidades', valor: String(a.noConformidades), ok: a.noConformidades <= 1 },
+  { area: 'Comunicaciones', proceso: '5.7', indicador: 'Percepción en los gates', valor: k.K6.valor === null ? '—' : `${k.K6.valor.toLocaleString('es-ES', { maximumFractionDigits: 1 })} / 5`, ok: k.K6.estado === 'cumple' },
+  { area: 'Riesgos', proceso: '7.6', indicador: 'Riesgos en rojo', valor: String(vr.rojos), ok: Rie.cumple('rojos', vr.rojos, null) },
+];
+---
+
+<Proceso frontmatter={{ id: '1.7', editado: '2026-12-11' }}>
+  <h2>Desarrollo en el proyecto</h2>
+  <p>
+    El desempeño integrado se revisa en el comité semanal. Este resumen reúne el indicador principal de cada dashboard
+    a la semana {semana} (corte del 11/12/2026). El detalle y las fórmulas
+    están en cada proceso de monitoreo.
+  </p>
+
+  <div class="monitoreo">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Área</th><th>Indicador</th><th>Valor</th><th>Estado</th></tr></thead>
+        <tbody>
+          {filas.map((f) => (
+            <tr>
+              <td><a href={`/proceso/${f.proceso}`}>{f.proceso}</a> {f.area}</td>
+              <td>{f.indicador}</td>
+              <td class="num">{f.valor}</td>
+              <td><span class={`pill ${f.ok ? 'ok' : 'warn'}`}>{f.ok ? 'En meta' : 'En seguimiento'}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>Lectura del comité</h2>
+  <ul>
+    <li>Cronograma y costos están en meta: las 37 actividades previstas hasta el 11/12 se completaron, y el cambio a Odoo Online no tuvo costo.</li>
+    <li>R-04 sigue en rojo porque Inventario no está en el plan gratuito. Ya está escalado y la Gerencia decide antes del 18/01/2027.</li>
+    <li>Cambios del periodo: {SOLICITUDES_CAMBIO.map((c) => `${c.codigo} (${c.estado.toLowerCase()})`).join(', ')}. Detalle en <a href="/proceso/1.8">1.8</a>.</li>
+  </ul>
+</Proceso>

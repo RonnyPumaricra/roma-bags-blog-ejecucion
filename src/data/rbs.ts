@@ -58,7 +58,7 @@ export const ROLES: Rol[] = [
     nombre: 'Analista de Infraestructura',
     tarifa: 27,
     horas: [0, 16, 40, 48, 16],
-    descripcion: 'Auditoría de red y dispositivos, solución Wi-Fi, respaldo 4G/5G, servidor y despliegue de Odoo.',
+    descripcion: 'Auditoría de red y dispositivos, solución Wi-Fi, respaldo 4G/5G, servidor inicial (1.4.1–1.4.2) y administración de Odoo Online.',
   },
   {
     nombre: 'Analista de Calidad',
@@ -319,12 +319,13 @@ export const CATEGORIAS: Categoria[] = [
         recursos: [
           {
             codigo: 'R4.2.1',
-            nombre: 'VPS / hosting de Odoo',
-            descripcion: 'Servidor de pruebas y producción de Odoo Community durante el proyecto.',
-            cantidad: '5 meses',
+            nombre: 'VPS / hosting de Odoo (no se contrata)',
+            descripcion:
+              'Presupuestado en v1.0. Por SC-03 no se alquila ningún servidor: 1.4.1 y 1.4.2 se hicieron en una VM de Azure con crédito de evaluación y desde el 01/12/2026 se usa Odoo Online. Los S/ 200 quedan como ahorro, sin gastar.',
+            cantidad: '—',
             costo: 200,
             origen: 'Adquirido',
-            uso: '1.4.1–1.4.4, 1.5.10–1.5.12',
+            uso: '1.4.1–1.4.2',
           },
           {
             codigo: 'R4.2.2',
@@ -348,33 +349,37 @@ export const CATEGORIAS: Categoria[] = [
         codigo: 'R5.1',
         nombre: 'Sistema de gestión',
         recursos: [
+          // RBS V1.1 (SC-03): Odoo Online en plan gratuito reemplaza a Odoo Community en servidor propio. Los montos
+          // presupuestados de R4.2.1 y R5.1.2 se conservan en la línea base, pero no se gastan.
           {
             codigo: 'R5.1.1',
-            nombre: 'Odoo Community',
-            descripcion: 'ERP de código abierto (LGPL) usado durante el proyecto: inventario, ventas y despachos.',
+            nombre: 'Odoo Online · plan Una aplicación gratis',
+            descripcion:
+              'ERP en la web de Odoo S.A. App Ventas con sus dependencias y usuarios ilimitados, sin costo. Reemplaza a Odoo Community (SC-03).',
             cantidad: 'Usuarios ilimitados',
             costo: 0,
             origen: 'Gratuito',
-            uso: '1.4.3–1.4.19, 1.5.1–1.5.14',
+            uso: '1.4.3–1.4.11, 1.4.16',
           },
           {
             codigo: 'R5.1.2',
-            nombre: 'Dominio y certificado SSL',
-            descripcion: 'Dirección web y conexión cifrada para acceder a Odoo desde los celulares.',
-            cantidad: '1 dominio',
+            nombre: 'Dominio y certificado SSL (no se contrata)',
+            descripcion:
+              'Presupuestado en v1.0. Odoo Online ya incluye subdominio y conexión cifrada; los S/ 60 quedan como ahorro, sin gastar.',
+            cantidad: '—',
             costo: 60,
             origen: 'Adquirido',
             uso: '1.4.2',
           },
           {
             codigo: 'R5.1.3',
-            nombre: 'Odoo Standard (Odoo Online)',
+            nombre: 'Odoo Online · plan Estándar',
             descripcion:
-              "Versión de pago prevista tras el cierre, a cargo de Roma Bag's. Se aloja en Odoo Online, por lo que reemplazaría al VPS.",
-            cantidad: '≈ USD 8,95 por usuario al mes (pago anual) · usuarios por confirmar',
+              'Plan de pago que incluye Inventario. No se contrata durante el proyecto; queda como posibilidad posterior, a cargo de Roma Bag\'s.',
+            cantidad: 'Por usuario al mes · sin contratar',
             costo: 0,
             origen: 'Proyección',
-            uso: 'Operación posterior a 1.5.23',
+            uso: 'Posterior al proyecto',
             proyeccion: true,
           },
         ],

@@ -10,7 +10,8 @@ export interface LineaBase {
   control: string;
 }
 
-export const VERSION_LINEAS_BASE = 'v1.0';
+/** v1.1: publicada el 10/12/2026, tras aprobar la Gerencia el 30/11/2026 la solicitud de cambio SC-03 (Odoo Online) */
+export const VERSION_LINEAS_BASE = 'v1.1';
 
 export const LINEAS_BASE: LineaBase[] = [
   { id: 'alcance', nombre: 'Alcance', dominio: 'alc', control: '2.5' },

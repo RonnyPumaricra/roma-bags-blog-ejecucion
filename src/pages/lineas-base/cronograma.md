@@ -33,9 +33,13 @@ Las actividades de seguimiento de 1.1 son recurrentes: su ventana no equivale a 
 | 1.3.24 | Gate 1 · Aprobación Cimentar | 17/11/2026 |
 | 1.4.28 | Certificado de cero defectos críticos abiertos | 05/03/2027 |
 | 1.4.29 | Gate 2 · Aprobación Integrar | 08/03/2027 |
-| 1.5.12 | Despliegue final y salida en vivo de Odoo | 31/03/2027 |
+| 1.5.12 | Salida en vivo en Odoo Online | 31/03/2027 |
 | 1.5.21 | Gate 3 · Acta de conformidad y cierre | 21/04/2027 |
 | 1.5.23 | Archivo administrativo y fin del proyecto | 26/04/2027 |
+
+**V1.1 (SC-03):** las fechas de las fases y de los hitos no cambian. El cambio a Odoo Online se gestionó del 01/12 al
+10/12/2026. Cambian los nombres de 1.4.3, 1.4.4, 1.4.9, 1.4.10, 1.5.10 y 1.5.12; el archivo de
+Project debe actualizarse con esos nombres.
 
 ## Documentos
 

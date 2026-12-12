@@ -24,7 +24,7 @@ export interface Fase {
 }
 
 export const PROYECTO = "Transformación digital Roma Bag's";
-export const PROYECTO_DETALLE = 'Odoo y gobernanza de datos';
+export const PROYECTO_DETALLE = 'Odoo Online y gobernanza de datos';
 
 // [código, nombre, hito]
 const ACTIVIDADES: [string, string, boolean?][] = [
@@ -68,16 +68,18 @@ const ACTIVIDADES: [string, string, boolean?][] = [
   ['1.3.22', 'Verificar consistencia de registros del piloto'],
   ['1.3.23', 'Evaluar adopción y documentar incidencias del piloto'],
   ['1.3.24', 'GATE 1 · Aprobación Cimentar', true],
+  // 1.4.1 y 1.4.2 se ejecutaron sobre la VM de Azure antes de SC-03; se conservan como trabajo realizado
   ['1.4.1', 'Seleccionar y contratar servidor de despliegue'],
   ['1.4.2', 'Instalar SO y dependencias en servidor'],
-  ['1.4.3', 'Instalar y verificar Odoo Community'],
-  ['1.4.4', 'Configuración inicial de Odoo, compañía y almacenes'],
+  // Desde aquí, EDT V1.1 (SC-03): Odoo Online en lugar de Odoo Community en servidor propio
+  ['1.4.3', 'Activar y verificar Odoo Online (plan Una aplicación gratis: Ventas)'],
+  ['1.4.4', 'Configuración inicial de Odoo Online, compañía y equipo de ventas'],
   ['1.4.5', 'Crear usuarios y perfiles de acceso por rol'],
   ['1.4.6', 'Verificar restricciones y acceso cruzado'],
   ['1.4.7', 'Solicitar y recibir catálogo completo de productos'],
   ['1.4.8', 'Conciliar catálogo nuevo con los datos limpios'],
-  ['1.4.9', 'Cargar catálogo y variantes en entorno de pruebas'],
-  ['1.4.10', 'Migrar registros del piloto a Odoo de pruebas'],
+  ['1.4.9', 'Cargar catálogo y variantes en la base de pruebas de Odoo Online'],
+  ['1.4.10', 'Migrar registros del piloto a la base de pruebas de Odoo Online'],
   ['1.4.11', 'Verificar integridad y conciliación posmigración'],
   ['1.4.12', 'Configurar rebaja automática de stock'],
   ['1.4.13', 'Prueba interna de rebaja y casos de devolución'],
@@ -106,9 +108,9 @@ const ACTIVIDADES: [string, string, boolean?][] = [
   ['1.5.7', 'Capacitación a personal de Ventas y datos'],
   ['1.5.8', 'Capacitación a Producción y operarios'],
   ['1.5.9', 'Capacitación a Gerencia Natalie'],
-  ['1.5.10', 'Ensayo de corte y respaldo de producción'],
+  ['1.5.10', 'Ensayo de corte y descarga de respaldo de Odoo Online'],
   ['1.5.11', 'Migración final conciliada y aprobación de saldos'],
-  ['1.5.12', 'Despliegue final y salida en vivo Odoo', true],
+  ['1.5.12', 'Salida en vivo en Odoo Online', true],
   ['1.5.13', 'Retirar captura de piloto y fijar Odoo como fuente oficial'],
   ['1.5.14', 'Monitoreo de operaciones reales y soporte intensivo'],
   ['1.5.15', 'Auditoría de calidad de datos por Data Stewards'],
@@ -141,7 +143,7 @@ const FASES_BASE: [string, string, string, FilaPaquete[]][] = [
     ['EDT-1.3.04', 'Aprobación Cimentar', 'Gate 1 firmado el 17/11/2026', 'Gerencia', ['1.3.24-1.3.24']],
   ]],
   ['1.4', 'Integrar', 'Odoo, migración y aceptación', [
-    ['EDT-1.4.01', 'Servidor y Odoo de prueba', 'Entorno instalado y configuración inicial verificada', 'Infraestructura', ['1.4.1-1.4.4']],
+    ['EDT-1.4.01', 'Odoo Online y base de prueba', 'Odoo Online activo, base de pruebas separada y configuración inicial verificada', 'Infraestructura', ['1.4.1-1.4.4']],
     ['EDT-1.4.02', 'Roles y permisos', 'Perfiles por rol y pruebas de restricción', 'Analista / dueños', ['1.4.5-1.4.6']],
     ['EDT-1.4.03', 'Catálogo y migración conciliados', 'Catálogo homologado, datos de prueba conciliados y plan de corte', 'Dueños de datos / analista', ['1.4.7-1.4.11', '1.4.27-1.4.27']],
     ['EDT-1.4.04', 'Flujo operativo Odoo', 'Venta–stock–despacho, talleres y bloqueos probados', 'Analista / usuarios', ['1.4.12-1.4.19']],

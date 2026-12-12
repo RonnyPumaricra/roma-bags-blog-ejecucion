@@ -1,0 +1,219 @@
+---
+import PlanDireccion from '../../layouts/PlanDireccion.astro';
+import PlanPanel from '../../components/plan-panel.astro';
+import Semaforo from '../../components/semaforo-riesgo.astro';
+import { formatearFecha } from '../../data/fechas';
+import {
+  ESCALA_IMPACTO, ESCALA_PROBABILIDAD, FUERA_DEL_DOMINIO, REVISION_RIESGOS, RIESGOS, TEXTO_ESTADO, UMBRALES,
+  puntaje, semaforo, semaforoDe, type Nivel,
+} from '../../data/riesgos';
+
+const niveles: Nivel[] = [1, 2, 3, 4, 5];
+const enCelda = (p: Nivel, i: Nivel) => RIESGOS.filter((r) => r.probabilidad === p && r.impacto === i).map((r) => r.id);
+const cuenta = (c: string) => RIESGOS.filter((r) => semaforoDe(r) === c).length;
+const ordenados = [...RIESGOS].sort((a, b) => puntaje(b.probabilidad, b.impacto) - puntaje(a.probabilidad, a.impacto));
+---
+
+<PlanDireccion
+  id="gestion-riesgos"
+  lead="Cómo el proyecto identifica, clasifica en verde, amarillo y rojo, responde y vigila los riesgos que pueden ocurrir mientras dura, entre el 21/09/2026 y el 26/04/2027."
+  meta={["Roma Bag's S.A.C.", 'Equipo UNTELS', '21/09/2026–26/04/2027', `Revisado el ${formatearFecha(REVISION_RIESGOS)}`]}
+>
+  <PlanPanel id="entradas" n={1} titulo="Entradas" sub="Información de base para planificar la gestión de los riesgos.">
+    <article class="card">
+      <h3>1.1 Acta de Constitución del Proyecto</h3>
+      <p>
+        Fija las restricciones que originan la mayoría de los riesgos: sin hardware nuevo, sin área de TI, operación
+        desde el celular, coexistencia con Excel y entorno de pruebas separado del productivo. También fija los tres
+        gates (17/11/2026, 08/03/2027 y 21/04/2027), que son los puntos de mayor exposición.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>1.2 Plan para la Dirección del Proyecto</h3>
+      <div class="grid">
+        <div class="mini">
+          <strong>Líneas base v1.1</strong>
+          <p>
+            Alcance de 92 actividades, cronograma de 149 días hábiles y BAC de S/ 43.594,20. Tras SC-03 el desarrollo no
+            tiene gastos: los riesgos se miden sobre todo por su efecto en el cronograma, el alcance y la calidad.
+          </p>
+        </div>
+        <div class="mini">
+          <strong>Plan de involucramiento de los interesados</strong>
+          <p>Aporta R-01, R-02 y R-03: veto del Socio, confianza de la Gerencia y percepción de vigilancia.</p>
+        </div>
+        <div class="mini">
+          <strong>Plan de gestión de las comunicaciones</strong>
+          <p>El informe semanal (COM-01) y el comité semanal son el canal para reportar y escalar riesgos.</p>
+        </div>
+        <div class="mini">
+          <strong>Registro de cambios (1.8)</strong>
+          <p>SC-03 reemplaza Odoo Community en servidor propio por Odoo Online gratuito y origina R-04, R-07 y R-11.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>1.3 Límite temporal de los riesgos</h3>
+      <div class="note">
+        Solo se gestionan riesgos que pueden ocurrir dentro del proyecto, entre el 21/09/2026 y el 26/04/2027. Lo que
+        pueda pasar cuando el equipo consultor se retire queda fuera de su dominio de tiempo: corresponde a la operación
+        de Roma Bag's o a otro proyecto, y no se registra.
+      </div>
+      <p>No se registran, por ejemplo:</p>
+      <ul>{FUERA_DEL_DOMINIO.map((f) => <li>{f}</li>)}</ul>
+    </article>
+  </PlanPanel>
+
+  <PlanPanel id="herramientas" n={2} titulo="Herramientas y técnicas" sub="Cómo se identifican, evalúan y clasifican los riesgos.">
+    <article class="card">
+      <h3>2.1 Identificación</h3>
+      <p>
+        Lluvia de ideas en el comité semanal, revisión de las restricciones del Acta, lecciones aprendidas de Cimentar
+        (IR-01, IR-03 y las incidencias del piloto) y análisis de las condiciones del plan gratuito de Odoo Online. Cada
+        riesgo se redacta como causa, riesgo y efecto, y se asocia a actividades de la EDT que estén dentro del
+        cronograma.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>2.2 Escalas de probabilidad e impacto</h3>
+      <div class="grid">
+        <div class="mini">
+          <strong>Probabilidad</strong>
+          <ul>{niveles.map((n) => <li><b>{n}</b> · {ESCALA_PROBABILIDAD[n]}</li>)}</ul>
+        </div>
+        <div class="mini">
+          <strong>Impacto</strong>
+          <ul>{niveles.map((n) => <li><b>{n}</b> · {ESCALA_IMPACTO[n]}</li>)}</ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>2.3 Clasificación por semáforo</h3>
+      <p>El puntaje es probabilidad × impacto. El color decide la respuesta y la frecuencia de revisión.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Color</th><th>Puntaje</th><th>Qué se hace</th><th>Revisión</th></tr></thead>
+          <tbody>
+            <tr><td><Semaforo puntaje={20} conPuntaje={false} /></td><td>{UMBRALES.rojo.rango}</td><td>{UMBRALES.rojo.accion}</td><td>{UMBRALES.rojo.revision}</td></tr>
+            <tr><td><Semaforo puntaje={9} conPuntaje={false} /></td><td>{UMBRALES.amarillo.rango}</td><td>{UMBRALES.amarillo.accion}</td><td>{UMBRALES.amarillo.revision}</td></tr>
+            <tr><td><Semaforo puntaje={4} conPuntaje={false} /></td><td>{UMBRALES.verde.rango}</td><td>{UMBRALES.verde.accion}</td><td>{UMBRALES.verde.revision}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>2.4 Matriz de probabilidad e impacto</h3>
+      <div class="table-wrap">
+        <table class="matriz">
+          <thead>
+            <tr><th>Probabilidad ↓ / Impacto →</th>{niveles.map((i) => <th>{i}</th>)}</tr>
+          </thead>
+          <tbody>
+            {
+              [...niveles].reverse().map((p) => (
+                <tr>
+                  <th>{p}</th>
+                  {niveles.map((i) => (
+                    <td class={semaforo(p * i)}>
+                      <span class="pt">{p * i}</span>
+                      {enCelda(p, i).map((id) => <b>{id}</b>)}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>2.5 Estrategias de respuesta</h3>
+      <div class="grid">
+        <div class="mini"><strong>Evitar</strong><p>Cambiar el plan para que el riesgo no pueda ocurrir.</p></div>
+        <div class="mini"><strong>Mitigar</strong><p>Bajar la probabilidad o el impacto con acciones concretas.</p></div>
+        <div class="mini"><strong>Aceptar</strong><p>Vigilar sin actuar mientras siga en verde.</p></div>
+        <div class="mini"><strong>Escalar</strong><p>Llevar la decisión a la Gerencia General cuando excede la autoridad del equipo.</p></div>
+      </div>
+      <p class="fuente">La transferencia no se usa: el proyecto no contrata seguros ni proveedores pagados.</p>
+    </article>
+  </PlanPanel>
+
+  <PlanPanel id="salidas" n={3} titulo="Salidas" sub="Roles, calendario y registro de riesgos clasificado por semáforo.">
+    <article class="card">
+      <h3>3.1 Roles y responsabilidades</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rol</th><th>Responsabilidad</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Gerencia General</strong></td><td>Decide sobre los riesgos en rojo y sobre las solicitudes de cambio que generan.</td></tr>
+            <tr><td><strong>Líder del Proyecto</strong></td><td>Mantiene el registro, lo presenta en el comité semanal y escala los rojos en el día.</td></tr>
+            <tr><td><strong>Analistas</strong></td><td>Son dueños de los riesgos de su área y ejecutan la respuesta asignada.</td></tr>
+            <tr><td><strong>Analista de Calidad</strong></td><td>Registra disparadores y cambios de color en el informe semanal.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>3.2 Calendario</h3>
+      <p>
+        El registro se revisa en cada comité semanal (actividad 1.1.5), antes de cada gate y cada vez que se aprueba un
+        cambio. Los riesgos en rojo se siguen a diario. El seguimiento se registra en
+        <a href="/proceso/7.6">7.6 Monitorear los Riesgos</a>.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>3.3 Registro de riesgos</h3>
+      <div class="resumen">
+        <span><Semaforo puntaje={20} conPuntaje={false} /> {cuenta('rojo')}</span>
+        <span><Semaforo puntaje={9} conPuntaje={false} /> {cuenta('amarillo')}</span>
+        <span><Semaforo puntaje={4} conPuntaje={false} /> {cuenta('verde')}</span>
+        <span class="fuente">Revisado el {formatearFecha(REVISION_RIESGOS)}</span>
+      </div>
+      <div class="table-wrap">
+        <table class="ancha ids">
+          <thead>
+            <tr><th>ID</th><th>Riesgo</th><th>Causa y efecto</th><th>P</th><th>I</th><th>Nivel</th><th>Estrategia y respuesta</th><th>Disparador</th><th>Dueño</th><th>EDT</th></tr>
+          </thead>
+          <tbody>
+            {
+              ordenados.map((r) => (
+                <tr>
+                  <td>{r.id}</td>
+                  <td><strong>{r.nombre}</strong><br /><small>{r.categoria}</small></td>
+                  <td>{r.causa} <em>{r.efecto}</em></td>
+                  <td>{r.probabilidad}</td>
+                  <td>{r.impacto}</td>
+                  <td><Semaforo puntaje={puntaje(r.probabilidad, r.impacto)} /></td>
+                  <td><strong>{r.estrategia}:</strong> {r.respuesta}</td>
+                  <td>{r.disparador}</td>
+                  <td>{r.responsable}</td>
+                  <td>{r.edt}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="fuente">Estado de cada riesgo: {Object.values(TEXTO_ESTADO).join(', ')}. Ver el seguimiento en 7.6.</p>
+    </article>
+  </PlanPanel>
+</PlanDireccion>
+
+<style>
+  .matriz th, .matriz td { text-align: center; }
+  .matriz td { min-width: 80px; height: 52px; vertical-align: middle; }
+  .matriz td.verde { background: #d8f2df; }
+  .matriz td.amarillo { background: #fdf0c4; }
+  .matriz td.rojo { background: #fbd7d5; }
+  .matriz .pt { display: block; font-size: 11px; color: #555; }
+  .matriz b { display: inline-block; margin: 1px 3px; font-size: 12px; color: #222; }
+  .resumen { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 8px 0; }
+</style>

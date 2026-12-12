@@ -1,0 +1,15 @@
+---
+import Proceso from '../../layouts/Proceso.astro';
+import DashboardRiesgos from '../../components/riesgos/dashboard-riesgos.astro';
+import { REVISION_RIESGOS } from '../../data/riesgos';
+---
+
+<Proceso frontmatter={{ id: '7.6', editado: REVISION_RIESGOS }}>
+  <p>
+    Dashboard de monitoreo de los riesgos. Compara cada revisión del comité semanal con el registro del
+    <a href="/plan-direccion/gestion-riesgos">Plan de gestión de los riesgos</a>: riesgos en rojo, amarillo y verde,
+    exposición total, respuestas ejecutadas a tiempo y escalamientos a la Gerencia. Solo incluye riesgos que pueden
+    ocurrir dentro del proyecto (21/09/2026 – 26/04/2027).
+  </p>
+  <DashboardRiesgos />
+</Proceso>
