@@ -19,11 +19,12 @@ elaborado_por: Líder del proyecto
 | ID EDT | Actividad | Avance | Evidencia |
 |---|---|---|---|
 | 1.3.17 | Configurar reglas de validación de captura del piloto | Completado (05/11) | Matriz de reglas y pruebas de validación de captura |
+| 1.3.15 | Validar catálogo depurado con Data Owners | Completado (06/11) | Acta de validación del catálogo depurado |
 | 1.3.20 | Protocolo de coexistencia con Excel y corte a Odoo | Completado (06/11) | Protocolo de coexistencia con Excel y corte a Odoo |
 | 1.3.18 | Configurar consulta de stock desde celular | Completado (10/11) | — |
 | 1.3.21 | Piloto de captura real limitada en base central | Completado (11/11) | Acta del piloto de captura real limitada |
 | 1.3.19 | Prueba cronometrada de consulta de stock | Completado (12/11) | Informe de la prueba cronometrada |
-| 1.3.22 | Verificar consistencia de registros del piloto | En curso | — |
+| 1.3.22 | Verificar consistencia de registros del piloto | Completado (12/11) | Verificación de consistencia de registros del piloto |
 
 ## 2. Estado del respaldo
 

@@ -19,7 +19,7 @@ elaborado_por: Líder del proyecto
 | ID EDT | Actividad | Avance | Evidencia |
 |---|---|---|---|
 | 1.3.17 | Configurar reglas de validación de captura del piloto | En curso | — |
-| 1.3.15 | Validar catálogo depurado con Data Owners | Pendiente (depende de 1.3.14) | — |
+| 1.3.15 | Validar catálogo depurado con Data Owners | Programado (06/11) | — |
 | 1.3.20 | Protocolo de coexistencia con Excel y corte a Odoo | Pendiente | — |
 
 ## 2. Estado del respaldo
@@ -36,7 +36,7 @@ Ver registro de la actividad 1.1.6.
 
 ## 5. Acuerdos del comité
 
-- Se mantiene pendiente la recepción de los archivos Excel históricos reales por parte de la Gerencia, condición para avanzar con la validación del catálogo depurado.
+- Se convoca a la Gerencia y a los Data Owners el 06/11 para validar el catálogo depurado de los Excel históricos (1.3.15).
 - Se confirma que el cierre de la fase Cimentar depende de completar las actividades de captura del piloto y el protocolo de coexistencia antes del Gate 1.
 
 ## 6. Próxima semana

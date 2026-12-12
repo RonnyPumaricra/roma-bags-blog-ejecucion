@@ -9,7 +9,7 @@
 | **Nombre del Entregable:** | Acta de Validación del Catálogo Depurado |
 | **Responsable:** | Gerencia General / Data Owners |
 | **Documento revisado:** | Catálogo depurado de los Excel históricos (EDT 1.3.14) |
-| **Fecha de la reunión:** | 04/12/2026 |
+| **Fecha de la reunión:** | 06/11/2026 |
 | **Modalidad:** | Reunión con los responsables del proyecto |
 
 ## 1. Propósito
@@ -33,7 +33,8 @@ Se realizó la reunión con los responsables del proyecto. El equipo consultor p
 
 - El catálogo depurado se acepta como base de productos del proyecto.
 - Los cambios posteriores de productos se comunican al Comité de Datos.
-- Este catálogo, conciliado con el catálogo completo (EDT 1.4.8), se usará para la carga en Odoo Online (EDT 1.4.9).
+- Este catálogo se conciliará con el catálogo completo de la Gerencia (EDT 1.4.8) antes de la carga en Odoo (EDT 1.4.9).
+- El catálogo validado queda como criterio de aceptación para el Gate 1 (17/11/2026).
 
 ## 5. Resultado
 
@@ -42,4 +43,3 @@ Se realizó la reunión con los responsables del proyecto. El equipo consultor p
 ## Fuentes
 
 - Criterios de limpieza, deduplicación y estandarización de los Excel históricos (EDT 1.3.14).
-- Informe de conciliación del catálogo (EDT 1.4.8).

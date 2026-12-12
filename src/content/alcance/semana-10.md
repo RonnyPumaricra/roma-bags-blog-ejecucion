@@ -14,5 +14,5 @@ verificacionesQAaprobadas: 16
 aceptacionesPrimeraInspeccion: 15
 noConformidades: 1
 trazabilidadCubierta: 3
-evidencia: 'CC-001 aprobado el 30/11; instancia Odoo web creada el 01/12 (1.4.3); catálogo depurado validado el 04/12 (1.3.15)'
+evidencia: 'CC-001 aprobado el 30/11; instancia Odoo web creada el 01/12 (1.4.3)'
 ---

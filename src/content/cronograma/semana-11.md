@@ -1,8 +1,8 @@
 ---
 semana: 11
 avance: { f11: 40, f12: 100, f13: 100, f14: 17, f15: 0 }
-actividadesPlanificadas: 37
-terminadasATiempo: 31
+actividadesPlanificadas: 36
+terminadasATiempo: 33
 hitos:
   - { id: '1.1.2', real: 2026-09-25 }
   - { id: '1.3.24', real: 2026-11-17 }

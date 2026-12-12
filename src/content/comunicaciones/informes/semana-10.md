@@ -19,7 +19,6 @@ elaborado_por: Líder del proyecto
 | ID EDT | Actividad | Avance | Evidencia |
 |---|---|---|---|
 | 1.4.3 | Aprovisionar y verificar la instancia Odoo web | Completado (01/12) | Acta de aprovisionamiento |
-| 1.3.15 | Validar catálogo depurado con Data Owners | Completado (04/12) | Acta de validación |
 
 ## 2. Estado del respaldo
 

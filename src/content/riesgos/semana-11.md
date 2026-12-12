@@ -21,5 +21,5 @@ respuestas:
   - { riesgo: R-04, accion: 'Activar la cuenta administradora del plan Standard', vence: 2026-12-16 }
   - { riesgo: R-11, accion: 'Revisar las condiciones de privacidad del proveedor', vence: 2026-12-18 }
 escalamientos: []
-evidencia: 'Comité del 11/12: R-02 baja tras validar el catálogo; R-11 nuevo (privacidad); R-08 con la preparación adelantada de Integrar'
+evidencia: 'Comité del 11/12: R-02 baja tras la adenda de respaldo; R-11 nuevo (privacidad); R-08 con la preparación adelantada de Integrar'
 ---

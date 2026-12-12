@@ -26,7 +26,6 @@ actas:
 | 1.3.24 | GATE 1 · Aprobación Cimentar | Completado (17/11) | Acta del Gate 1 |
 | 1.4.1 | Seleccionar y contratar servidor de despliegue | Completado (18/11) | Selección y contratación del servidor de despliegue |
 | 1.4.7 | Solicitar y recibir catálogo completo de productos | Completado (18/11) | Catálogo oficial de la Gerencia |
-| 1.3.22 | Verificar consistencia de registros del piloto | En curso | — |
 
 ## 2. Estado del respaldo
 

@@ -69,13 +69,13 @@ export const RIESGOS: Riesgo[] = [
   },
   {
     id: 'R-02', nombre: 'Pérdida de confianza de la Gerencia en la migración', categoria: 'Interesados',
-    causa: 'La pérdida del archivo histórico de 2024 y el cambio de plataforma a Odoo Online.',
+    causa: 'La pérdida del archivo histórico de 2024 y el cambio de plataforma a Odoo web.',
     efecto: 'La Gerencia frena la carga de datos o pide mantener Excel como registro oficial.',
     probabilidad: 2, impacto: 4, estrategia: 'Mitigar',
     respuesta: 'Respaldos visibles y verificables por la Gerencia, coexistencia con Excel y conciliación en cada carga.',
     disparador: 'Una diferencia no explicada entre Odoo y el Excel.',
     responsable: 'Analista de Infraestructura', edt: '1.4.9–1.4.11', estado: 'vigilancia',
-    ultimoEvento: '30/11: aprobó el cambio a Odoo Online; 04/12: validó el catálogo depurado.',
+    ultimoEvento: '30/11: aprobó el cambio a Odoo web y revisó la conciliación del catálogo; 04/12: adenda de respaldo.',
   },
   {
     id: 'R-03', nombre: 'Percepción de vigilancia del personal', categoria: 'Interesados',

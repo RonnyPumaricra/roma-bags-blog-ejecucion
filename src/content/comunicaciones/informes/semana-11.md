@@ -34,7 +34,7 @@ Operativo en la base central del piloto, que sigue en uso junto con el Excel seg
 
 Se publican las líneas base v1.1 de CC-001. El plan Standard se activa el 16/12 con la cuenta administradora (1.4.4).
 
-**Riesgos (comité del 11/12):** 12 riesgos: 0 en rojo, 9 en amarillo y 3 en verde. R-04 baja a amarillo tras la decisión del 30/11; R-02 baja de nivel tras validar el catálogo; R-11 es nuevo (datos de clientes en servidores de terceros). Detalle en 7.6.
+**Riesgos (comité del 11/12):** 12 riesgos: 0 en rojo, 9 en amarillo y 3 en verde. R-04 baja a amarillo tras la decisión del 30/11; R-02 baja de nivel tras la adenda a la política de respaldo; R-11 es nuevo (datos de clientes en servidores de terceros). Detalle en 7.6.
 
 ## 5. Acuerdos del comité
 

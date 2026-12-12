@@ -20,7 +20,6 @@ elaborado_por: Líder del proyecto
 |---|---|---|---|
 | 1.4.8 | Conciliar catálogo nuevo con los datos limpios | Completado (26/11) | Informe de conciliación del catálogo |
 | 1.4.2 | Instalar SO y dependencias en servidor | Completado (28/11) | Instalación del sistema operativo y dependencias en el servidor |
-| 1.3.22 | Verificar consistencia de registros del piloto | En curso | — |
 
 ## 2. Estado del respaldo
 

@@ -1,6 +1,6 @@
 ---
 semana: 8
-edtCompletadas: 31
+edtCompletadas: 33
 edtAgregadas: 1
 requisitosModificados: 0
 cambiosSolicitados: 1
