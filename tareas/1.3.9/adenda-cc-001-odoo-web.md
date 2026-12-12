@@ -17,12 +17,12 @@ desde ahora.
 
 | Entidad del piloto | App de Odoo Online | Plan en que está disponible |
 | --- | --- | --- |
-| Producto (con variantes) | Ventas (productos y variantes) | Standard (por contratar) |
-| Cliente | Ventas (contactos) | Standard (por contratar) |
-| Pedido | Ventas (órdenes de venta) | Standard (por contratar) |
-| Stock | Inventario | Standard (por contratar) |
-| Despacho | Inventario (entregas) | Standard (por contratar) |
-| Taller | Inventario (almacenes) | Standard (por contratar) |
+| Producto (con variantes) | Ventas (productos y variantes) | Standard |
+| Cliente | Ventas (contactos) | Standard |
+| Pedido | Ventas (órdenes de venta) | Standard |
+| Stock | Inventario | Standard |
+| Despacho | Inventario (entregas) | Standard |
+| Taller | Inventario (almacenes) | Standard |
 
 ## 3. Conclusión
 

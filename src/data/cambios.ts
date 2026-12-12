@@ -60,7 +60,7 @@ export const SOLICITUDES_CAMBIO: SolicitudCambio[] = [
     estado: 'Aprobado',
     impactoCosto: 0,
     resumen:
-      'El servidor de Azure dependía de un crédito que vencía el 01/12/2026 y Roma Bag\'s no tiene personal de TI. Se usa Odoo web: la instancia se creó el 01/12 y el plan Standard, con Inventario y Ventas, queda por contratar, sin costo comprometido todavía. 1.4.4 pasa al 16/12 y 1.4.5 al 18/12; el Gate 2 no se mueve.',
+      'El servidor de Azure dependía de un crédito que vencía el 01/12/2026 y Roma Bag\'s no tiene personal de TI. Se usa Odoo web: la instancia se creó el 01/12 y el plan Standard, con Inventario y Ventas, está aprobado con pago escalonado: no se paga durante la construcción y se activa cuando se necesiten las cuentas. 1.4.4 pasa al 16/12 y 1.4.5 al 18/12; el Gate 2 no se mueve.',
     control: ['2.5', '3.3', '4.4', '6.5'],
   },
 ];

@@ -19,8 +19,10 @@ Estimación académica aproximada por analogía, en soles.
 | **Presupuesto total** | **S/ 46.223,91** |
 
 **V1.1 (CC-001):** el BAC no cambia. El proyecto usa Odoo web, así que no se paga servidor. Los S/ 200 del VPS y los
-S/ 60 del dominio se reservan para la suscripción. El plan Standard todavía no se contrata: para 19 usuarios con pago
-anual (≈ USD 2 040) ese monto y la contingencia no alcanzan, por lo que se decidirá por 1.8 antes de contratar.
+S/ 60 del dominio se reservan para la suscripción. El plan Standard está aprobado
+con pago escalonado: no se paga durante la construcción y se activa con la cuenta administradora al configurar
+Inventario (16/12/2026); las demás cuentas se suman por rol antes de la UAT. Un excedente se tramita contra la
+contingencia por 1.8, sin cambiar el BAC.
 
 La reserva de gestión no forma parte del BAC: usarla requiere aprobación de la Gerencia mediante
 [1.8 Evaluar e Implementar Cambios](/proceso/1.8).

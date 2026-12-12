@@ -154,7 +154,7 @@ export const CALENDARIOS: { recurso: string; dias: string; horario: string; vent
     horario: '24/7',
     ventana: 'Desde el 01/12/2026 hasta el cierre',
     notas:
-      'Reemplaza a la VM de Azure desde el 01/12/2026 (CC-001). El plan Standard queda por contratar.',
+      'Reemplaza a la VM de Azure desde el 01/12/2026 (CC-001). Plan Standard aprobado; se paga desde que se activen las cuentas.',
   },
 ];
 

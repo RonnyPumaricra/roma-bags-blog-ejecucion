@@ -32,17 +32,17 @@ Operativo en la base central del piloto, que sigue en uso junto con el Excel seg
 
 ## 4. Incidentes, cambios y decisiones
 
-Se publican las líneas base v1.1 de CC-001. La suscripción del plan Standard sigue por decidir y condiciona 1.4.4 (16/12).
+Se publican las líneas base v1.1 de CC-001. El plan Standard se activa el 16/12 con la cuenta administradora (1.4.4).
 
-**Riesgos (comité del 11/12):** 12 riesgos: 1 en rojo, 8 en amarillo y 3 en verde. R-02 baja de nivel tras validar el catálogo; R-11 es nuevo (datos de clientes en servidores de terceros). Detalle en 7.6.
+**Riesgos (comité del 11/12):** 12 riesgos: 0 en rojo, 9 en amarillo y 3 en verde. R-04 baja a amarillo tras la decisión del 30/11; R-02 baja de nivel tras validar el catálogo; R-11 es nuevo (datos de clientes en servidores de terceros). Detalle en 7.6.
 
 ## 5. Acuerdos del comité
 
 - Preparar por adelantado los formatos, planes y protocolos de Integrar, para que su redacción no coincida con la temporada alta de mayoristas (febrero a mayo). Las actividades se ejecutan en las fechas del cronograma.
 
-- No se paga ninguna suscripción hasta que la Gerencia decida plan, usuarios y pago (antes del 16/12).
+- No se paga la suscripción hasta que se necesiten las cuentas: la cuenta administradora se activa el 16/12 y el resto por rol antes de la UAT.
 
 ## 6. Próxima semana
 
-- Decidir la suscripción y hacer la configuración inicial (1.4.4, 16/12).
+- Activar la cuenta administradora y hacer la configuración inicial (1.4.4, 16/12).
 - Crear usuarios y perfiles de acceso por rol (1.4.5, 18/12).

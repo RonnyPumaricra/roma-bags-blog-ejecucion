@@ -14,9 +14,9 @@ evaluaciones:
   - { id: R-10, probabilidad: 3, impacto: 3, estado: vigilancia }
   - { id: R-12, probabilidad: 3, impacto: 2, estado: vigilancia }
 respuestas:
-  - { riesgo: R-04, accion: 'Escalar a la Gerencia la decisión sobre el plan Standard', vence: 2026-11-30, ejecutada: 2026-11-30 }
+  - { riesgo: R-04, accion: 'Escalar a la Gerencia el plan Standard y su pago', vence: 2026-11-30, ejecutada: 2026-11-30 }
   - { riesgo: R-02, accion: 'Validar el catálogo depurado con la Gerencia y los Data Owners (1.3.15)', vence: 2026-12-04, ejecutada: 2026-12-04 }
 escalamientos:
   - { riesgo: R-04, detectado: '2026-11-30 10:00', escalado: '2026-11-30 11:00' }
-evidencia: 'Comité del 30/11: se abre el registro con CC-001; R-04 nace en rojo y se escala en el mismo comité'
+evidencia: 'Comité del 30/11: se abre el registro con CC-001; R-04 nace en rojo, se escala y la Gerencia lo resuelve en el mismo comité'
 ---

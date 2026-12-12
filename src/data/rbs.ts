@@ -375,8 +375,8 @@ export const CATEGORIAS: Categoria[] = [
             codigo: 'R5.1.3',
             nombre: 'Odoo web · plan Standard',
             descripcion:
-              'Plan de pago que incluye Inventario, asignado al periodo del proyecto por CC-001. Todavía sin contratar: la Gerencia decide usuarios y pago por el proceso 1.8.',
-            cantidad: '≈ USD 8,95 por usuario al mes (pago anual) · sin contratar',
+              'Plan de pago que incluye Inventario, aprobado por CC-001. Contratación escalonada: se activa con la cuenta administradora al configurar Inventario (1.4.4) y suma cuentas por rol antes de la UAT. Sin pago al 11/12/2026.',
+            cantidad: 'Por usuario activo al mes · escalonado',
             costo: 0,
             origen: 'Proyección',
             uso: 'Desde 1.4.4, al contratarse',

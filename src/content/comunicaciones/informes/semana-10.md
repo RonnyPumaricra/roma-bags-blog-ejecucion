@@ -31,9 +31,9 @@ Operativo en la base central del piloto, que sigue en uso junto con el Excel seg
 
 ## 4. Incidentes, cambios y decisiones
 
-CC-001 presentado y aprobado el 30/11: Odoo web reemplaza a Odoo Community en servidor. La suscripción del plan Standard queda por decidir.
+CC-001 presentado y aprobado el 30/11: Odoo web reemplaza a Odoo Community en servidor. El plan Standard se aprueba con pago escalonado: no se paga hasta que se necesiten las cuentas.
 
-**Riesgos (comité del 30/11):** se abre el registro del Plan de gestión de los riesgos con 11 riesgos: 1 en rojo, 7 en amarillo y 3 en verde. R-04 (plan Standard sin contratar) nace en rojo y se escala a la Gerencia en el mismo comité.
+**Riesgos (comité del 30/11):** se abre el registro del Plan de gestión de los riesgos con 11 riesgos: 1 en rojo, 7 en amarillo y 3 en verde. R-04 (suscripción de Odoo web) nace en rojo y se escala a la Gerencia, que en el mismo comité aprueba el plan Standard con pago escalonado.
 
 ## 5. Acuerdos del comité
 
