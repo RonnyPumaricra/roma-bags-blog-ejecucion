@@ -29,6 +29,20 @@ const { title, narrow = true } = Astro.props;
         <slot />
       </main>
     </div>
+    <script>
+      // Los PDF se abren en otra pestaña, también los enlaces agregados después de cargar la página
+      document.addEventListener(
+        'click',
+        (e) => {
+          const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+          if (a && /\.pdf($|[?#])/i.test(a.getAttribute('href') ?? '')) {
+            a.target = '_blank';
+            a.rel = 'noopener';
+          }
+        },
+        true,
+      );
+    </script>
   </body>
 </html>
 
