@@ -150,6 +150,7 @@ onMounted(hidratar);
           <span class="nm">{{ p.nombre }}</span>
           <StatusIcon :estado="p.estado" :style="{ color: `var(--d-${p.dominio})` }" />
         </a>
+        <p v-if="a.id === 'cie'" class="nota-area">La entrega 2026 cierra con 1.4.9. Se retomará en 2027.</p>
       </details>
     </div>
   </aside>
@@ -392,6 +393,13 @@ aside.oculto {
 }
 
 .ti.pen .nm {
+  color: var(--muted);
+}
+
+.nota-area {
+  margin: 4px 8px 6px 22px;
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--muted);
 }
 

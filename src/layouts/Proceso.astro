@@ -22,6 +22,8 @@ const i = PROCESOS.indexOf(proceso);
 const enlace = (p: Proceso | undefined) =>
   p && { href: `/proceso/${p.id}`, contexto: NOMBRE_AREA[p.area], texto: `${p.id} ${p.nombre}` };
 const colores = `--c: var(--d-${proceso.dominio}); --o: var(--o-${proceso.dominio})`;
+// Un proceso pendiente puede tener ya una nota (p. ej. 1.9): el aviso solo sale si la página está vacía
+const vacia = !(await Astro.slots.render('default')).trim();
 ---
 
 <Layout title={`${proceso.id} ${proceso.nombre}`}>
@@ -38,7 +40,7 @@ const colores = `--c: var(--d-${proceso.dominio}); --o: var(--o-${proceso.domini
   <h1>{proceso.nombre}</h1>
 
   {
-    proceso.estado === 'pen' ? (
+    proceso.estado === 'pen' && vacia ? (
       <div class="notice">Página pendiente. Se completará cuando el proceso se trabaje en clase.</div>
     ) : (
       <div class="contenido">
