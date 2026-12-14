@@ -59,6 +59,10 @@ const faseActual = fases.find((f) => hoy <= f.fin);
     y control, y el cierre según la Guía del PMBOK® 8.ª edición.
   </p>
 
+  <video class="video" controls preload="metadata" playsinline aria-label="Video de Roma Bag's">
+    <source src="/video/roma-bags.mp4" type="video/mp4" />
+  </video>
+
   <div class="banner">
     <span class="badge"><StatusIcon estado="cur" size={11} />Etapa actual: Ejecución</span>
     <span class="small"><b>{completados} de {PROCESOS.length}</b> procesos completados</span>
@@ -192,6 +196,16 @@ const faseActual = fases.find((f) => hoy <= f.fin);
     color: var(--muted);
     font-size: 16px;
     max-width: 72ch;
+  }
+
+  .video {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    margin: 16px 0;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #000;
   }
 
   .muted {
